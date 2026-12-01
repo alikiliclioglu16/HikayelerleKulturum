@@ -374,6 +374,15 @@ export const HELD: Record<string, () => THREE.Object3D> = {
     g.scale.setScalar(1);
     return g;
   },
+  /** The cinnamon shaker in Can's hand, a little bigger than on the table so it shows while he shakes it. */
+  tarcinEl: () => {
+    const g = new THREE.Group();
+    const k = shaker();
+    k.scale.setScalar(1.6);
+    g.add(k);
+    g.userData = { word: 'tarçın', hand: 'R' };
+    return g;
+  },
   makarnaPaketi: () => { const g = new THREE.Group(); g.add(PROPS.makarna()); g.userData = { word: 'makarna', atHeight: 0.4, ahead: 0.22 }; return g; },
   pirincPaketi: () => { const g = new THREE.Group(); g.add(PROPS.pirinc()); g.userData = { word: 'pirinç', atHeight: 0.4, ahead: 0.22 }; return g; },
   // Nasreddin Hoca ve Kazan

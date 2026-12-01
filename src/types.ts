@@ -63,6 +63,14 @@ export interface PageModel {
   /** A picture laid on the model's top face (e.g. an ebru pattern on a blank sheet of paper), or the picture of a
    * `proc: "sheet"` (a flat picture lying on the page or floating on water). A path under /books/…. */
   decal?: string;
+  /**
+   * For `proc: "sahne"`: a second backdrop for the same page (the inside of the shop after the family went in): `decal`
+   * is its picture, standing where the page's backdrop stands, `ground` the floor printed in front of it. It starts
+   * faded out (`op: 0`) and the "fadeIn" act brings it in over the page's own backdrop.
+   */
+  ground?: string;
+  /** With `id`: how much the thing shows at the start (0 faded out … 1, the default); "fadeIn"/"fadeOut" change it. */
+  op?: number;
   /** For `proc: "sheet"`: a drawing on paper (matte), not a wet ebru sheet. */
   paper?: boolean;
   /** For `proc: "sheet"`: a see-through picture laid over another sheet (only what is drawn on it shows). */

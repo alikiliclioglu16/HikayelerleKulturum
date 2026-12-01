@@ -515,44 +515,109 @@
           "proc": "bubble",
           "label": "Günaydın!",
           "color": "#2B4C9A",
-          "x": 0.29,
-          "z": 0.48,
-          "y": 0.6,
+          "x": 0.12,
+          "z": 0.44,
+          "y": 0.62,
           "h": 0.08,
           "id": "say_0",
           "hidden": true,
           "magic": true,
           "tail": true
+        },
+        {
+          "proc": "dukkanSokakKapisi",
+          "id": "kapi",
+          "x": 0.408,
+          "z": -0.037,
+          "y": 0.216,
+          "h": 0.414,
+          "word": "kapı"
+        },
+        {
+          "proc": "sahne",
+          "id": "ic",
+          "decal": "/books/mahalle-firini/art/p2-arka.webp",
+          "ground": "/books/mahalle-firini/art/p2-zemin.webp",
+          "x": 0,
+          "z": 0,
+          "h": 0.9,
+          "op": 0
+        },
+        {
+          "src": "/models/firin/ekmek-somun.glb",
+          "x": -0.35,
+          "z": 0.03,
+          "y": 0.56,
+          "h": 1,
+          "w": 0.087,
+          "word": "ekmek",
+          "id": "icRaf1",
+          "op": 0
+        },
+        {
+          "src": "/models/firin/ekmek-somun.glb",
+          "x": -0.26,
+          "z": 0.03,
+          "y": 0.56,
+          "h": 1,
+          "w": 0.087,
+          "word": "ekmek",
+          "id": "icRaf2",
+          "op": 0
+        },
+        {
+          "src": "/models/culture/simit.glb",
+          "x": -0.19,
+          "z": 0.03,
+          "y": 0.56,
+          "h": 1,
+          "w": 0.042,
+          "word": "simit",
+          "id": "icRaf3",
+          "op": 0
+        },
+        {
+          "src": "/models/culture/simit.glb",
+          "x": -0.15,
+          "z": 0.03,
+          "y": 0.564,
+          "h": 1,
+          "w": 0.042,
+          "rotY": 20,
+          "word": "simit",
+          "id": "icRaf4",
+          "op": 0
         }
       ],
       "cast": [
         {
           "id": "babaanne",
-          "x": -0.46,
-          "z": 0.62,
+          "x": -0.28,
+          "z": 0.55,
           "rotY": 70,
           "look": "reader"
         },
         {
           "id": "elif",
-          "x": -0.42,
-          "z": 0.8,
+          "x": -0.24,
+          "z": 0.7,
           "rotY": 70,
           "look": "babaanne"
         },
         {
           "id": "can",
-          "x": -0.3,
-          "z": 0.86,
+          "x": -0.12,
+          "z": 0.78,
           "rotY": 70,
           "look": "babaanne"
         },
         {
           "id": "ali",
-          "x": 0.37,
-          "z": 0.36,
-          "rotY": -20,
-          "look": "reader"
+          "x": 0.3,
+          "z": 0.04,
+          "rotY": 0,
+          "look": "reader",
+          "hidden": true
         }
       ],
       "beats": [
@@ -563,11 +628,11 @@
           "who": "babaanne",
           "do": "walkTo",
           "to": [
-            0.28,
+            0.48,
             0,
-            -0.049
+            -0.427
           ],
-          "face": 40,
+          "face": -160,
           "look": "elif",
           "focus": true
         },
@@ -578,12 +643,12 @@
           "who": "elif",
           "do": "walkTo",
           "to": [
-            0.34,
+            0.54,
             0,
-            -0.146
+            -0.586
           ],
-          "face": 20,
-          "look": "babaanne",
+          "face": -170,
+          "look": "vitrin",
           "wait": 0.2
         },
         {
@@ -593,12 +658,12 @@
           "who": "can",
           "do": "walkTo",
           "to": [
-            0.42,
+            0.52,
             0,
-            -0.122
+            -0.708
           ],
-          "face": 10,
-          "look": "reader",
+          "face": 180,
+          "look": "vitrin",
           "wait": 0.4
         },
         {
@@ -615,8 +680,9 @@
           ],
           "who": "elif",
           "do": "point",
+          "target": "vitrin",
           "len": 1.6,
-          "look": "reader",
+          "look": "vitrin",
           "focus": true
         },
         {
@@ -625,52 +691,260 @@
           ],
           "who": "babaanne",
           "do": "nod",
-          "look": "elif"
+          "look": "vitrin"
+        },
+        {
+          "cue": [
+            "diziliydi"
+          ],
+          "who": "can",
+          "do": "turn",
+          "face": 170,
+          "look": "kapi"
         },
         {
           "cue": [
             "fırıncı"
           ],
-          "who": "ali",
-          "do": "walkTo",
-          "to": [
-            -0.08,
-            0,
-            0.146
-          ],
-          "face": -35,
-          "look": "babaanne",
+          "who": "kapi",
+          "do": "turn",
+          "face": -82,
           "focus": true
         },
         {
           "cue": [
             "fırıncı"
           ],
+          "who": "ali",
+          "do": "enter",
+          "face": 0,
+          "look": "babaanne",
+          "wait": 0.25
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "ali",
+          "do": "offer",
+          "len": 1.0,
+          "look": "babaanne",
+          "wait": 0.7
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "babaanne",
+          "do": "exit",
+          "to": [
+            0.54,
+            0,
+            -0.573
+          ],
+          "wait": 0.5
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
           "who": "elif",
-          "do": "turn",
-          "face": 123,
-          "look": "ali",
-          "wait": 1.2
+          "do": "exit",
+          "to": [
+            0.55,
+            0,
+            -0.744
+          ],
+          "wait": 0.65
         },
         {
           "cue": [
             "fırıncı"
           ],
           "who": "can",
-          "do": "turn",
-          "face": 154,
-          "look": "ali",
-          "wait": 1.4
+          "do": "exit",
+          "to": [
+            0.47,
+            0,
+            -0.842
+          ],
+          "wait": 0.8
         },
         {
           "cue": [
-            "kapıyı"
+            "fırıncı"
           ],
           "who": "ali",
-          "do": "receive",
-          "target": "somun",
-          "look": "can",
-          "wow": true
+          "do": "exit",
+          "wait": 2.35
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "ic",
+          "do": "fadeIn",
+          "len": 0.6,
+          "wait": 2.6
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "kapi",
+          "do": "fadeOut",
+          "len": 0.4,
+          "wait": 2.6
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "icRaf1",
+          "do": "fadeIn",
+          "len": 0.6,
+          "wait": 2.6
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "icRaf2",
+          "do": "fadeIn",
+          "len": 0.6,
+          "wait": 2.6
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "icRaf3",
+          "do": "fadeIn",
+          "len": 0.6,
+          "wait": 2.6
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "icRaf4",
+          "do": "fadeIn",
+          "len": 0.6,
+          "wait": 2.6
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "babaanne",
+          "do": "glideTo",
+          "to": [
+            -0.14,
+            0,
+            -0.183
+          ],
+          "len": 0.05,
+          "face": 90,
+          "wait": 2.75
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "elif",
+          "do": "glideTo",
+          "to": [
+            -0.16,
+            0,
+            -0.171
+          ],
+          "len": 0.05,
+          "face": 90,
+          "wait": 2.75
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "can",
+          "do": "glideTo",
+          "to": [
+            -0.24,
+            0,
+            -0.098
+          ],
+          "len": 0.05,
+          "face": 90,
+          "wait": 2.75
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "ali",
+          "do": "glideTo",
+          "to": [
+            -0.18,
+            0,
+            0.488
+          ],
+          "len": 0.05,
+          "face": -80,
+          "wait": 2.75
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "ali",
+          "do": "enter",
+          "look": "babaanne",
+          "wait": 2.9
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "babaanne",
+          "do": "enter",
+          "to": [
+            -0.04,
+            0,
+            -0.183
+          ],
+          "face": 70,
+          "look": "ali",
+          "wait": 2.9
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "elif",
+          "do": "enter",
+          "to": [
+            -0.02,
+            0,
+            -0.171
+          ],
+          "face": 60,
+          "look": "ali",
+          "wait": 3.0500000000000003
+        },
+        {
+          "cue": [
+            "fırıncı"
+          ],
+          "who": "can",
+          "do": "enter",
+          "to": [
+            -0.06,
+            0,
+            -0.122
+          ],
+          "face": 50,
+          "look": "ali",
+          "wait": 3.2
         },
         {
           "cue": [
@@ -678,7 +952,17 @@
           ],
           "who": "ali",
           "do": "wave",
-          "look": "elif"
+          "look": "elif",
+          "wait": 1.2,
+          "focus": true
+        },
+        {
+          "cue": [
+            "Günaydın"
+          ],
+          "who": "say_0",
+          "do": "appear",
+          "wait": 1.2
         },
         {
           "cue": [
@@ -687,14 +971,7 @@
           "who": "babaanne",
           "do": "wave",
           "look": "ali",
-          "wait": 0.3
-        },
-        {
-          "cue": [
-            "Günaydın"
-          ],
-          "who": "say_0",
-          "do": "appear"
+          "wait": 1.5
         },
         {
           "cue": [
@@ -725,11 +1002,29 @@
         },
         {
           "cue": [
+            "yolu"
+          ],
+          "who": "can",
+          "do": "talk",
+          "look": "ali",
+          "len": 2.4
+        },
+        {
+          "cue": [
             "güldü"
           ],
           "who": "can",
           "do": "cheer",
           "look": "ali"
+        },
+        {
+          "cue": [
+            "güldü"
+          ],
+          "who": "ali",
+          "do": "cheer",
+          "look": "can",
+          "wait": 0.2
         },
         {
           "cue": [
@@ -744,19 +1039,10 @@
           "cue": [
             "güldü"
           ],
-          "who": "can",
-          "do": "cheer",
-          "look": "elif",
-          "wow": true
-        },
-        {
-          "cue": [
-            "güldü"
-          ],
           "who": "elif",
           "do": "hop",
           "look": "can",
-          "wait": 0.3,
+          "wait": 0.6,
           "wow": true
         }
       ],
@@ -840,6 +1126,13 @@
           18.95,
           19.64,
           20.14
+        ]
+      },
+      "spots": {
+        "vitrin": [
+          -0.04,
+          0.42,
+          -0.03
         ]
       }
     },
@@ -954,6 +1247,68 @@
           "hidden": true,
           "magic": true,
           "tail": true
+        },
+        {
+          "src": "/models/kenney/bookcaseOpenLow.glb",
+          "x": 0.34,
+          "z": 0.86,
+          "h": 0.3,
+          "rotY": -90,
+          "word": "raf",
+          "tint": "#B07A45",
+          "id": "rafDolap"
+        },
+        {
+          "src": "/models/firin/ekmek-somun.glb",
+          "x": 0.34,
+          "z": 0.77,
+          "y": 0.3,
+          "h": 1,
+          "w": 0.087,
+          "rotY": 90,
+          "word": "ekmek",
+          "id": "rafEk1",
+          "steam": true
+        },
+        {
+          "src": "/models/firin/ekmek-somun.glb",
+          "x": 0.34,
+          "z": 0.86,
+          "y": 0.3,
+          "h": 1,
+          "w": 0.087,
+          "rotY": 80,
+          "word": "ekmek",
+          "id": "rafEk2"
+        },
+        {
+          "src": "/models/firin/ekmek-somun.glb",
+          "x": 0.34,
+          "z": 0.95,
+          "y": 0.3,
+          "h": 1,
+          "w": 0.087,
+          "rotY": 100,
+          "word": "ekmek"
+        },
+        {
+          "src": "/models/culture/simit.glb",
+          "x": 0.34,
+          "z": 0.8,
+          "y": 0.072,
+          "h": 1,
+          "w": 0.06,
+          "word": "simit"
+        },
+        {
+          "src": "/models/culture/simit.glb",
+          "x": 0.34,
+          "z": 0.9199999999999999,
+          "y": 0.072,
+          "h": 1,
+          "w": 0.06,
+          "rotY": 30,
+          "word": "simit"
         }
       ],
       "cast": [
@@ -994,8 +1349,8 @@
           ],
           "who": "ali",
           "do": "turn",
-          "face": 150,
-          "look": "up",
+          "face": -165,
+          "look": "firin",
           "focus": true
         },
         {
@@ -1003,9 +1358,10 @@
             "gösterdi"
           ],
           "who": "ali",
-          "do": "talk",
-          "len": 1.2,
-          "look": "elif"
+          "do": "point",
+          "target": "firin",
+          "look": "firin",
+          "len": 1.4
         },
         {
           "cue": [
@@ -1114,24 +1470,40 @@
             "elif"
           ],
           "who": "elif",
-          "do": "turn",
-          "face": -40,
-          "look": "raf2",
+          "do": "walkTo",
+          "to": [
+            0.35,
+            0,
+            0.122
+          ],
+          "face": 85,
+          "look": "rafEk1",
           "focus": true
         },
         {
           "cue": [
             "elif"
           ],
-          "who": "raf2",
+          "who": "rafEk1",
           "do": "lift",
           "to": [
             0,
             0.03,
-            0.04
+            0
           ],
           "len": 1.4,
-          "face": 0
+          "face": 0,
+          "wait": 1.6
+        },
+        {
+          "cue": [
+            "elif"
+          ],
+          "who": "can",
+          "do": "turn",
+          "face": 60,
+          "look": "rafEk1",
+          "wait": 0.6
         },
         {
           "cue": [
@@ -1231,6 +1603,13 @@
           19.86,
           20.2,
           20.66
+        ]
+      },
+      "spots": {
+        "firin": [
+          0.23,
+          0.36,
+          -0.04
         ]
       }
     },
@@ -2090,8 +2469,8 @@
         },
         {
           "proc": "tarcin",
-          "x": 0.16,
-          "z": 0.6,
+          "x": 0.15,
+          "z": 0.5,
           "y": 0.15,
           "h": 0.03,
           "word": "tarçın",
@@ -2216,16 +2595,16 @@
         },
         {
           "id": "elif",
-          "x": 0.05,
-          "z": 0.76,
+          "x": -0.08,
+          "z": 0.8,
           "rotY": 180,
           "look": "tepsi"
         },
         {
           "id": "can",
-          "x": 0.32,
-          "z": 0.58,
-          "rotY": -90,
+          "x": 0.26,
+          "z": 0.45,
+          "rotY": -62,
           "look": "tepsi"
         },
         {
@@ -2429,26 +2808,56 @@
         },
         {
           "cue": [
-            "tarçın"
+            "sütlü"
+          ],
+          "who": "can",
+          "do": "receive",
+          "target": "tarcinEl",
+          "look": "tarcin",
+          "wait": 0.6
+        },
+        {
+          "cue": [
+            "sütlü"
           ],
           "who": "tarcin",
-          "do": "flick",
-          "to": [
-            -0.12,
-            0.06,
-            -0.073
-          ],
-          "len": 1.3,
-          "face": -60
+          "do": "vanish",
+          "wait": 1.0,
+          "sound": null
         },
         {
           "cue": [
             "tarçın"
           ],
           "who": "can",
-          "do": "nod",
+          "do": "useTool",
+          "style": "sprinkle",
+          "to": [
+            0,
+            0.1,
+            0.5
+          ],
+          "len": 1.8,
           "look": "tepsi",
-          "wait": 0.3
+          "focus": true
+        },
+        {
+          "cue": [
+            "serpti"
+          ],
+          "who": "can",
+          "do": "put",
+          "look": "tepsi",
+          "wait": 1.6
+        },
+        {
+          "cue": [
+            "serpti"
+          ],
+          "who": "elif",
+          "do": "nod",
+          "look": "can",
+          "wait": 0.6
         },
         {
           "cue": [
@@ -2481,7 +2890,7 @@
           ],
           "who": "can",
           "do": "turn",
-          "face": -170,
+          "face": 175,
           "look": "tepsi",
           "wait": 1.2
         },
@@ -2664,7 +3073,7 @@
           ],
           "who": "can",
           "do": "turn",
-          "face": -73,
+          "face": -58,
           "look": "babaanne",
           "wait": 0.25
         },
@@ -2919,7 +3328,7 @@
           "hidden": true
         },
         {
-          "proc": "kapiCercevesi",
+          "proc": "dukkanCercevesi",
           "x": -0.46,
           "z": 0.42,
           "h": 0.55,
@@ -2927,7 +3336,7 @@
           "word": "kapı"
         },
         {
-          "proc": "kapiKanadi",
+          "proc": "dukkanKapisi",
           "id": "kapi",
           "x": -0.46,
           "z": 0.518,
@@ -3053,11 +3462,26 @@
         },
         {
           "cue": [
+            "fiyatına"
+          ],
+          "who": "ali",
+          "do": "walkTo",
+          "to": [
+            0.1,
+            0,
+            0.207
+          ],
+          "face": 25,
+          "look": "can",
+          "wait": 1.2
+        },
+        {
+          "cue": [
             "parasını"
           ],
           "who": "can",
           "do": "turn",
-          "face": -40,
+          "face": -150,
           "look": "ali",
           "focus": true
         },
@@ -3067,8 +3491,8 @@
           ],
           "who": "can",
           "do": "give",
-          "target": "ali",
-          "look": "ali"
+          "look": "ali",
+          "wait": 0.5
         },
         {
           "cue": [
@@ -3076,8 +3500,9 @@
           ],
           "who": "ali",
           "do": "receive",
+          "target": "bozukPara",
           "look": "can",
-          "wait": 0.6
+          "wait": 0.55
         },
         {
           "cue": [
@@ -3104,6 +3529,15 @@
           "look": "can",
           "wait": 0.6,
           "wow": true
+        },
+        {
+          "cue": [
+            "ali"
+          ],
+          "who": "ali",
+          "do": "receive",
+          "target": "ekmekPosu",
+          "look": "aski1"
         },
         {
           "cue": [
@@ -3141,35 +3575,34 @@
           "cue": [
             "astı"
           ],
-          "who": "aski2",
-          "do": "appear",
-          "len": 0.5,
-          "wait": 0.6
+          "who": "ali",
+          "do": "give",
+          "look": "aski1",
+          "wait": 0.5
         },
         {
           "cue": [
             "astı"
           ],
-          "who": "ali",
-          "do": "turn",
-          "face": -19,
-          "look": "babaanne",
-          "wait": 1.6
+          "who": "aski2",
+          "do": "appear",
+          "len": 0.5,
+          "wait": 0.9
         },
         {
           "cue": [
-            "kapıyı"
+            "astı"
           ],
           "who": "can",
           "do": "walkTo",
           "to": [
-            -0.29,
+            -0.3,
             0,
-            -0.049
+            0.22
           ],
-          "face": -100,
+          "face": -125,
           "look": "kapi",
-          "focus": true
+          "wait": 0.3
         },
         {
           "cue": [
@@ -3178,27 +3611,28 @@
           "who": "kapi",
           "do": "turn",
           "face": -80,
-          "wait": 1.4,
+          "wait": 0.9,
           "sound": null
+        },
+        {
+          "cue": [
+            "kapıyı"
+          ],
+          "who": "can",
+          "do": "useTool",
+          "style": "door",
+          "len": 5.5,
+          "look": "babaanne",
+          "wait": 0.8,
+          "focus": true
         },
         {
           "cue": [
             "açık"
           ],
-          "who": "babaanne",
-          "do": "hug",
-          "look": "can",
-          "len": 1.6,
-          "wait": 0.8,
-          "wow": true
-        },
-        {
-          "cue": [
-            "tuttu"
-          ],
-          "who": "can",
-          "do": "raise",
-          "len": 1.4,
+          "who": "ali",
+          "do": "turn",
+          "face": -40,
           "look": "babaanne"
         },
         {
@@ -3206,30 +3640,36 @@
             "tuttu"
           ],
           "who": "babaanne",
-          "do": "walkTo",
-          "to": [
-            -0.5,
-            0,
-            -0.122
+          "do": "nod",
+          "look": "can"
+        },
+        {
+          "cue": [
+            "tuttu"
           ],
-          "face": -90,
-          "look": "can",
-          "wait": 1.2
+          "who": "babaanne",
+          "do": "exit",
+          "to": [
+            -0.67,
+            0,
+            -0.268
+          ],
+          "look": "kapi",
+          "wait": 0.8
         },
         {
           "cue": [
             "tuttu"
           ],
           "who": "elif",
-          "do": "walkTo",
+          "do": "exit",
           "to": [
-            -0.36,
+            -0.57,
             0,
-            -0.18
+            -0.415
           ],
-          "face": -90,
-          "look": "babaanne",
-          "wait": 1.6
+          "look": "kapi",
+          "wait": 2.0
         },
         {
           "cue": [
@@ -3237,8 +3677,8 @@
           ],
           "who": "ali",
           "do": "wave",
-          "look": "can",
-          "wait": 0.6
+          "look": "babaanne",
+          "wait": 1.0
         }
       ],
       "audio": {
@@ -4002,7 +4442,91 @@
           "do": "nod",
           "look": "anne"
         }
-      ]
+      ],
+      "audio": {
+        "src": "/books/mahalle-firini/ses/p8.mp3",
+        "marks": [
+          0.05,
+          0.3,
+          0.83,
+          1.0,
+          1.73,
+          2.41,
+          3.12,
+          3.27,
+          3.71,
+          4.09,
+          4.69,
+          5.6,
+          6.38,
+          6.79,
+          7.07,
+          7.75,
+          8.33,
+          9.15,
+          9.92,
+          10.43,
+          10.63,
+          10.98,
+          11.51,
+          12.56,
+          13.27,
+          13.9,
+          14.18,
+          14.93,
+          15.73,
+          16.1,
+          16.78,
+          17.25,
+          17.44,
+          18.23,
+          18.62,
+          19.04,
+          19.67,
+          20.45,
+          20.86
+        ],
+        "ends": [
+          0.3,
+          0.83,
+          1.0,
+          1.73,
+          2.41,
+          3.12,
+          3.27,
+          3.71,
+          4.09,
+          4.69,
+          5.02,
+          6.38,
+          6.79,
+          7.07,
+          7.75,
+          8.33,
+          8.66,
+          9.92,
+          10.43,
+          10.63,
+          10.98,
+          11.51,
+          12.06,
+          12.92,
+          13.9,
+          14.18,
+          14.63,
+          15.29,
+          16.1,
+          16.78,
+          17.25,
+          17.44,
+          17.84,
+          18.62,
+          19.04,
+          19.67,
+          20.45,
+          20.86
+        ]
+      }
     }
   ]
 }

@@ -54,7 +54,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
   'koylu-cocuk': { src: '/models/masal/koylu-cocuk.glb', height: 0.34, name: 'Köylü çocuk' },
   'koylu-kadin': { src: '/models/masal/koylu-kadin.glb', height: 0.47, name: 'Köylü kadın' },
   // Mahalle Fırını
-  ali: { src: '/models/firin/ali-amca.glb', height: 0.53, name: 'Ali amca' },
+  ali: { src: '/models/aile/ali-amca.glb', height: 0.53, name: 'Ali amca' },
   adam: { src: '/models/firin/askidan-ekmek-alan-adam.glb', height: 0.54, name: 'Bir amca' },
   // 23 Nisan Şenliği: Elif's teacher and classmates
   ogretmen: { src: '/models/23-nisan/ogretmen.glb', height: 0.5, name: 'Ms. Carter' },
@@ -112,6 +112,8 @@ export interface RootState {
   lie: number;
   /** Things only (see PropActor): how much it is there (0 gone … 1 shown) and a tilt to the side (degrees). */
   show?: number;
+  /** Things only: how see-through it is (0 faded out … 1 solid), for a backdrop or a door that fades away. */
+  op?: number;
   tilt?: number;
   /** Things and toy characters: lean forward (degrees), squash (1 normal, <1 squashed, >1 stretched), magic glow. */
   lean?: number;

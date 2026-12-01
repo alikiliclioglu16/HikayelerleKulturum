@@ -521,6 +521,9 @@ export const THING_ACTS: Record<string, Act> = {
   },
   /** An animal wags its tail for `len` seconds (default 2.6): the tail bones of its model swing from side to side. */
   /** The room goes darker (len: how bright it stays, 0–1; 1 lights it again), slowly. */
+  /** Fades in (or out) in `len` seconds, without moving: a second backdrop when the scene goes inside. */
+  fadeIn: (_s, b, t) => ({ keys: [key(t, b.len ?? 0.7, { root: { op: 1 } })], dur: b.len ?? 0.7 }),
+  fadeOut: (_s, b, t) => ({ keys: [key(t, b.len ?? 0.7, { root: { op: 0 } })], dur: b.len ?? 0.7 }),
   dim: (_s, b, t) => ({ keys: [key(t, 1.4, { root: { dim: b.len ?? 0.5 } })], dur: 1.4 }),
   wag: (_s, b, t) => ({ keys: [key(t, 0.1, { wag: b.len ?? 2.6 })], dur: b.len ?? 2.6 }),
   /** Turns once round. */
