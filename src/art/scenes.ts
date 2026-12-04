@@ -630,7 +630,7 @@ function titleText(p: Pen, title: string, cx: number, y: number, maxW: number, s
  * A cover from a painting without a title (`cover.titled: false` in index.json): the painting inside the tile
  * border of the drawn covers, and the book's title written over its calm top.
  */
-export function drawArtCover(img: CanvasImageSource & { width: number; height: number }, title: string, color: string, px = 700): HTMLCanvasElement {
+export function drawArtCover(img: CanvasImageSource & { width: number; height: number }, title: string, color: string, px = 700, withTitle = true): HTMLCanvasElement {
   const p = new Pen(px, 1.36);
   const inner = tileBorder(p, color);
   // fill the frame, cropping the painting evenly (it is a little taller than the frame)
@@ -643,11 +643,23 @@ export function drawArtCover(img: CanvasImageSource & { width: number; height: n
   p.c.clip();
   p.c.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, inner.x, inner.y, inner.w, inner.h);
   p.restore();
-  titleText(p, title, p.W / 2, inner.y + 140, inner.w - 30, 128);
+  if (withTitle) titleText(p, title, p.W / 2, inner.y + 140, inner.w - 30, 128);
   return p.canvas;
 }
 
-export function drawCover(art: string, title: string, opts: { color?: string; motif?: string } = {}, px = 700): HTMLCanvasElement {
+/**
+ * The title alone on a clear card, for the sculpted (diorama) covers: it hangs at the top of the cover's window, in
+ * front of the figures. Written like the titles of the drawn covers (cover width `px`).
+ */
+export function drawTitleCard(title: string, px = 700): HTMLCanvasElement {
+  const p = new Pen(px, 0.42);
+  p.c.clearRect(0, 0, p.W, p.W * 0.42);
+  const n = wrap(p, title, p.W - 60, 128).length;
+  titleText(p, title, p.W / 2, n > 2 ? 120 : 150, p.W - 60, n > 2 ? 104 : 128);
+  return p.canvas;
+}
+
+export function drawCover(art: string, title: string, opts: { color?: string; motif?: string; noTitle?: boolean } = {}, px = 700): HTMLCanvasElement {
   const p = new Pen(px, 1.36);
   if (art === 'cover-bayram') {
     const inner = tileBorder(p, C.cobalt);
@@ -670,15 +682,15 @@ export function drawCover(art: string, title: string, opts: { color?: string; mo
     can(p, inner.x + inner.w * 0.74, inner.y + inner.h - 40, 420, { arms: 'wave', mouth: 'grin' });
     for (let i = 0; i < 7; i++) tulip(p, inner.x + 30 + i * (inner.w / 6.5), inner.y + inner.h + 10, 120, i % 2 ? C.saffron : C.red);
     p.restore();
-    titleText(p, title, p.W / 2, inner.y + 150, inner.w - 40, 150);
+    if (!opts.noTitle) titleText(p, title, p.W / 2, inner.y + 150, inner.w - 40, 150);
   } else if (art === 'cover-keloglan') {
     const inner = tileBorder(p, '#2E8B57');
     drawKeloglanCover(p, inner);
-    titleText(p, title, p.W / 2, inner.y + 140, inner.w - 30, 128);
+    if (!opts.noTitle) titleText(p, title, p.W / 2, inner.y + 140, inner.w - 30, 128);
   } else if (art === 'cover-kazan') {
     const inner = tileBorder(p, '#1F5FA8');
     drawKazanCover(p, inner);
-    titleText(p, title, p.W / 2, inner.y + 140, inner.w - 30, 128);
+    if (!opts.noTitle) titleText(p, title, p.W / 2, inner.y + 140, inner.w - 30, 128);
   } else {
     const color = opts.color ?? C.turq;
     const inner = tileBorder(p, color);
@@ -893,7 +905,7 @@ export function drawCover(art: string, title: string, opts: { color?: string; mo
         break;
       }
     }
-    titleText(p, title, p.W / 2, inner.y + 170, inner.w - 40, 120);
+    if (!opts.noTitle) titleText(p, title, p.W / 2, inner.y + 170, inner.w - 40, 120);
   }
   return p.canvas;
 }

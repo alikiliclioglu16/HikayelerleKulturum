@@ -257,5 +257,5 @@ export interface BookListing {
    * The cover: drawn in code (`art`), or a picture (`src`, in the book's folder). `model` is a sculpted 3D book
    * (GLB) shown on the home shelf, and `live` says which parts of its cover move (see home3d/livingCover.ts).
    */
-  cover: { art: string; color?: string; motif?: string; src?: string; /** false: the painting in `src` has no title, so the site frames it and writes the title. */ titled?: boolean; model?: string; live?: import('./home3d/livingCover').LiveCover };
+  cover: { art: string; color?: string; motif?: string; src?: string; /** false: the painting in `src` has no title, so the site frames it and writes the title. */ titled?: boolean; model?: string; /** For a sculpted cover whose painting has its title in it: a painting without one (a page's backdrop) to stand behind the figures. */ scene?: string; live?: import('./home3d/livingCover').LiveCover };
 }

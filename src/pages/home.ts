@@ -1,5 +1,5 @@
 import { h, icon, tulipLogo } from '../ui/dom';
-import { loadListing, loadCulture, loadBook, coverCanvas, cloneCanvas, fonts } from '../content';
+import { dioramaCanvases, loadListing, loadCulture, loadBook, coverCanvas, cloneCanvas, fonts } from '../content';
 import { store } from '../store';
 import { Narrator } from '../narrator';
 import { sfx } from '../sfx';
@@ -102,9 +102,10 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
     scene.reducedMotion = true;
     scene.setCinematic(false);
   }
+  const dioramas = await Promise.all(list.map((b) => (b.cover.model ? dioramaCanvases(b, 700) : Promise.resolve(null))));
   scene.setItems(culture);
   scene.setBooks(
-    list.map((b, i) => ({ id: b.id, cover: covers[i], spine: b.cover.color ?? '#1C3F8C', hero: b.hero, carpet: b.carpet, model: b.cover.model, live: b.cover.live })),
+    list.map((b, i) => ({ id: b.id, cover: covers[i], spine: b.cover.color ?? '#1C3F8C', hero: b.hero, carpet: b.carpet, model: b.cover.model, live: b.cover.live, diorama: dioramas[i] ?? undefined })),
   );
 
   /* ---------- stats & sound ---------- */
