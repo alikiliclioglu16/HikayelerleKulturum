@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { PAGE } from './horses';
+import { swapModel } from './swap';
 
 /**
  * Davulcu Dede: the Ramadan drum, the coloured-glass lantern and its spots of light, a street lamp, the
@@ -248,18 +249,23 @@ function gullac() {
   return g;
 }
 
+// the models made for the book take the places of the drawn ones
+const fener = () => swapModel('/models/davulcu/renkli-fener.glb', lantern(), { fit: 'h' });
+const pideM = () => swapModel('/models/davulcu/pide.glb', pide(), { fit: 'w' });
+const gullacM = () => swapModel('/models/davulcu/gullac-tepsisi.glb', gullac(), { fit: 'w' });
+
 /** Things standing on the page (page widths). */
 export const DAVULCU_PROPS: Record<string, () => THREE.Object3D> = {
   ramazanDavulu: () => onPage(drum()),
-  renkliFener: () => onPage(lantern()),
+  renkliFener: () => onPage(fener()),
   renkliFenerSonuk: () => onPage(lantern(false)),
   fenerBenekleri: () => onPage(lightSpots()),
   sokakLambasi: () => onPage(streetLamp()),
   iftarMasasi: () => onPage(iftarTable()),
   iftarMasasiKisa: () => onPage(iftarTable(2.1)),
   corbaKasesi: () => onPage(soup()),
-  pide: () => onPage(pide()),
-  gullacTepsisi: () => onPage(gullac()),
+  pide: () => onPage(pideM()),
+  gullacTepsisi: () => onPage(gullacM()),
 };
 
 function held(o: THREE.Object3D, data: Record<string, unknown>, s = PAGE) {
@@ -274,9 +280,9 @@ export const DAVULCU_HELD: Record<string, () => THREE.Object3D> = {
   ramazanDavulu: () => held(drumPlayed(0.22, 0.26), { word: 'davul', atHeight: 0.34, ahead: 0.2 }),
   // the little drum Hüseyin dede gave Can, played held in front of him
   kucukDavulEl: () => held(drumPlayed(0.15, 0.17), { word: 'davul', atHeight: 0.36, ahead: 0.2 }),
-  fener: () => held(lantern(), { word: 'fener', hand: 'R' }, PAGE * 1.3),
-  fenerIkiEl: () => held(lantern(), { word: 'fener', atHeight: 0.36, ahead: 0.2 }, PAGE * 1.3),
+  fener: () => held(fener(), { word: 'fener', hand: 'R' }, PAGE * 1.3),
+  fenerIkiEl: () => held(fener(), { word: 'fener', atHeight: 0.36, ahead: 0.2 }, PAGE * 1.3),
   corbaKasesi: () => held(soup(), { word: 'çorba', atHeight: 0.42, ahead: 0.22 }, PAGE * 1.4),
-  pide: () => held(pide(), { word: 'pide', atHeight: 0.42, ahead: 0.22 }, PAGE * 1.3),
-  gullacTepsisi: () => held(gullac(), { word: 'güllaç', atHeight: 0.42, ahead: 0.24 }),
+  pide: () => held(pideM(), { word: 'pide', atHeight: 0.42, ahead: 0.22 }, PAGE * 1.3),
+  gullacTepsisi: () => held(gullacM(), { word: 'güllaç', atHeight: 0.42, ahead: 0.24 }),
 };

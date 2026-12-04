@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { tulip } from '../art/kit';
 import { Pen } from '../art/pen';
 import { loadGltf } from '../home3d/actors';
+import { swapModel } from './swap';
 import { HORSE_HELD, HORSE_PROPS } from './horses';
 import { ROOM_PROPS } from './room';
 import { VAPUR_HELD, VAPUR_PROPS } from './vapur';
@@ -259,6 +260,8 @@ export const PROPS: Record<string, () => THREE.Object3D> = {
   sutKasesi: bowl,
   tarcin: shaker,
   bed: () => bed(0.58, 0.25),
+  // Davulcu Dede's bed: the model made for the book, its head to the left like the drawn one
+  yatak: () => swapModel('/models/davulcu/yatak.glb', bed(0.58, 0.25), { rotY: 90 }),
   blanket: () => blanket(0.3, 0.26),
   nightstand,
   bench: () => bench(),

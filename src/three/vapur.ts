@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { PAGE } from './horses';
+import { swapModel } from './swap';
 
 /**
  * Martı ile Simit: the ferry's deck things drawn in code. The bench, the gull, the bags, the bottle, the bin, the
@@ -242,14 +243,23 @@ function simit() {
 /** Things standing on the page (page widths). */
 export const VAPUR_PROPS: Record<string, () => THREE.Object3D> = {
   korkuluk: () => onPage(railing()),
-  vapurSirasi: () => onPage(ferryBench()),
-  vapurSirasiUzun: () => onPage(ferryBench(2.5)),
+  vapurSirasi: () => onPage(swapModel('/models/vapur/vapur-sirasi.glb', ferryBench(), { fit: 'h' })),
+  // the long bench: two benches side by side
+  vapurSirasiUzun: () => {
+    const g = new THREE.Group();
+    for (const s of [-1, 1]) {
+      const b = swapModel('/models/vapur/vapur-sirasi.glb', ferryBench(1.25), { fit: 'h' });
+      b.position.x = s * 0.63;
+      g.add(b);
+    }
+    return onPage(g);
+  },
   masaKucuk: () => onPage(deckTable()),
-  canSimidi: () => onPage(lifeRing()),
-  marti: () => onPage(gull()),
+  canSimidi: () => onPage(swapModel('/models/vapur/cankurtaran-simidi.glb', lifeRing())),
+  marti: () => onPage(swapModel('/models/vapur/marti.glb', gull())),
   plastikPoset: () => onPage(floatingBag()),
   simitPosetiYerde: () => onPage(simitBag()),
-  copKutusu: () => onPage(bin()),
+  copKutusu: () => onPage(swapModel('/models/vapur/cop-kutusu.glb', bin(), { fit: 'h' })),
   kirikBardak: () => onPage(brokenGlass()),
   peceteUcan: () => onPage(napkin()),
   suSisesiYerde: () => onPage(bottle()),

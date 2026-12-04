@@ -598,7 +598,7 @@
       "ambience": "crickets",
       "models": [
         {
-          "proc": "bed",
+          "proc": "yatak",
           "word": "yatak",
           "x": -0.18,
           "z": 0.55,
