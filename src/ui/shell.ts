@@ -1,6 +1,6 @@
 import { h, tulipLogo, icon } from './dom';
 
-export function header(active: 'home' | 'chest' | 'parents' | 'none' = 'none') {
+export function header(active: 'home' | 'none' = 'none') {
   const link = (href: string, label: string, key: string, extra?: Node) =>
     h('a', { href, 'aria-current': active === key ? 'page' : undefined }, label, extra ?? null);
   return h(
