@@ -31,6 +31,8 @@ export interface CultureDef {
 export interface ShelfBook {
   id: string;
   cover: HTMLCanvasElement;
+  /** For a sculpted cover: the scene behind its figures and its title card (content.dioramaCanvases). */
+  diorama?: { backdrop: HTMLCanvasElement; title: HTMLCanvasElement };
   spine: string;
   /** A 3D character that stands next to this book (see HEROES). */
   hero?: string;
@@ -129,6 +131,8 @@ interface BookObj {
   carpet?: CarpetDesign;
   /** The living 3D cover once it has loaded. */
   cover?: LivingCover;
+  /** The title card of a sculpted cover. */
+  title?: THREE.Mesh;
   /** Seconds until the next little twinkle on the cover. */
   twinkle: number;
 }
@@ -465,6 +469,31 @@ export class HomeScene {
           // centred like the flat book; the back cover where the flat book's back was, the relief stands out in front
           r.position.set(-((box.min.x + box.max.x) / 2) * sc, -((box.min.y + box.max.y) / 2) * sc, -BOOK_D / 2 - box.min.z * sc);
           const book = this.books[i];
+          // the sculpted covers are open windows (a diorama: the figures stand free inside the tile frame); the
+          // painted cover with its title is the scene behind them, at the back of the book
+          const back = new THREE.Mesh(
+            new THREE.PlaneGeometry(size.x * sc * 0.985, size.y * sc * 0.985),
+            new THREE.MeshStandardMaterial({ map: tex(b.diorama?.backdrop ?? b.cover), roughness: 0.9, color: '#E9E4DA' }),
+          );
+          back.position.set(0, 0, -BOOK_D / 2 + 0.004);
+          back.receiveShadow = true;
+          book.mesh.add(back);
+          if (b.diorama) {
+            // the title hangs at the top of the window, just in front of the frame, and floats a little
+            const w = size.x * sc * 0.68;
+            const t = b.diorama.title;
+            const h = (w * t.height) / t.width;
+            const card = new THREE.Mesh(
+              new THREE.PlaneGeometry(w, h),
+              new THREE.MeshBasicMaterial({ map: tex(t), transparent: true, depthWrite: false, toneMapped: false }),
+            );
+            card.renderOrder = 2;
+            const top = (size.y * sc) / 2 - size.y * sc * 0.075;
+            card.position.set(0, top - h / 2, -BOOK_D / 2 + (box.max.z - box.min.z) * sc + 0.012);
+            card.userData.baseY = card.position.y;
+            book.mesh.add(card);
+            book.title = card;
+          }
           book.mesh.material = invisible;
           book.mesh.castShadow = false;
           book.mesh.add(r);
@@ -488,6 +517,13 @@ export class HomeScene {
       any = true;
       b.cover.calm = this.reducedMotion;
       b.cover.update(this.reducedMotion ? 0 : t + i * 1.7, b.pulled ? 1 : b.lift);
+      if (b.title) {
+        const tt = this.reducedMotion ? 0 : t + i * 1.7;
+        const hov = b.pulled ? 1 : b.lift;
+        b.title.position.y = (b.title.userData.baseY as number) + Math.sin(tt * 1.2) * 0.006 + hov * 0.01;
+        b.title.rotation.z = Math.sin(tt * 0.9 + 1) * 0.012;
+        b.title.scale.setScalar(1 + hov * 0.04);
+      }
       if (this.reducedMotion || !b.cover.live.twinkles?.length) return;
       b.twinkle -= dt / 1000;
       if (b.twinkle > 0) return;

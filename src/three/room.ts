@@ -54,6 +54,66 @@ function leaf(color: string) {
   return g;
 }
 
+/**
+ * The bakery's street door (Mahalle Fırını): weathered teal like the shop front in the pictures, six glass panes
+ * over a wooden panel, a brass handle. Its origin is the hinge; `right` hangs it on its right side (it then reaches
+ * to -x, and turning it to a negative `face` swings it in, away from the reader).
+ */
+const TEAL = '#3F7F7B';
+function shopLeaf(w: number, h: number, right = false) {
+  const g = new THREE.Group();
+  const inner = new THREE.Group();
+  const wood = m(TEAL, 0.62);
+  const dark = m('#2F625F', 0.6);
+  const d = 0.016;
+  const rail = Math.min(w, h) * 0.12;
+  // stiles and rails round the glass, a wide rail at the waist and a panel under it
+  const piece = (pw: number, ph: number, x: number, y: number, mat = wood, pd = d) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(pw, ph, pd), mat);
+    b.position.set(x, y, 0);
+    inner.add(b);
+  };
+  const waist = h * 0.42;
+  piece(rail, h, rail / 2, h / 2);
+  piece(rail, h, w - rail / 2, h / 2);
+  piece(w, rail, w / 2, h - rail / 2);
+  piece(w, rail * 1.4, w / 2, waist + rail * 0.7);
+  piece(w - 2 * rail, waist - rail, w / 2, (waist + rail) / 2 - rail / 2 + rail / 2, wood, d * 0.8);
+  piece(w * 0.56, waist * 0.6, w / 2, waist * 0.5, dark, d * 1.25);
+  piece(w, rail * 0.8, w / 2, rail * 0.4);
+  // the glass: 2 × 3 panes with thin bars
+  const glass = new THREE.MeshStandardMaterial({ color: '#CFE6E4', roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.45 });
+  const gw = w - 2 * rail;
+  const gy0 = waist + rail * 1.4;
+  const gh = h - rail - gy0;
+  const pane = new THREE.Mesh(new THREE.BoxGeometry(gw, gh, d * 0.3), glass);
+  pane.position.set(w / 2, gy0 + gh / 2, 0);
+  inner.add(pane);
+  piece(rail * 0.35, gh, w / 2, gy0 + gh / 2, wood, d * 0.7);
+  for (const k of [1, 2]) piece(gw, rail * 0.35, w / 2, gy0 + (gh * k) / 3, wood, d * 0.7);
+  // brass handle on the free edge, both faces
+  const brass = new THREE.MeshStandardMaterial({ color: '#D8B24A', metalness: 0.7, roughness: 0.3 });
+  for (const side of [1, -1]) {
+    const k = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.04, 0.008), brass);
+    k.position.set(w - rail * 0.5, waist + rail * 0.7, side * (d / 2 + 0.006));
+    inner.add(k);
+  }
+  if (right) inner.position.x = -w;
+  g.add(inner);
+  g.traverse((n) => ((n as THREE.Mesh).castShadow = true));
+  return g;
+}
+
+/** A teal frame for the bakery's door inside the shop, the same colour as its street door. */
+function shopFrame() {
+  const g = frame();
+  const wood = m(TEAL, 0.62);
+  g.traverse((n) => {
+    if ((n as THREE.Mesh).isMesh) (n as THREE.Mesh).material = wood;
+  });
+  return g;
+}
+
 /** An invisible box to tap or point at (a part of a painted set piece that needs its own name). */
 function spot() {
   const g = new THREE.Group();
@@ -66,6 +126,11 @@ function spot() {
 export const ROOM_PROPS: Record<string, () => THREE.Object3D> = {
   kapiCercevesi: frame,
   kapiKanadi: () => leaf('#E9E1D3'),
+  // the bakery: its door inside the shop (hinge on the left, like kapiKanadi) and its street door in the picture of
+  // the shop front (p1), hung on its right side so it swings in
+  dukkanKapisi: () => shopLeaf(W, H),
+  dukkanCercevesi: shopFrame,
+  dukkanSokakKapisi: () => shopLeaf(0.212, 0.414, true),
   spot,
 };
 

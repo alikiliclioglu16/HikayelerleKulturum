@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { PAGE } from './horses';
+import { swapModel } from './swap';
 
 /**
  * Karagöz ile Hacivat'ın Gölgesi: the shadow-play screen (a wooden booth with a white cloth), the light that makes
@@ -65,6 +66,21 @@ function glowTexture() {
  * The puppet booth: two posts and a carved top beam framing a white cloth, a wooden apron below it (the puppeteers
  * hide behind it) and two feet. `lit`: the cloth glows (the lamp behind it is on).
  */
+/**
+ * The booth made for the book (its frame, curtains and painted apron) round the drawn cloth: the cloth stays where
+ * the shadow figures are laid out, lit or not.
+ */
+function boothModel(lit: boolean) {
+  const drawn = booth(lit);
+  const cloth = drawn.children.slice(-2);
+  // the model's screen is 0.77 of its width and runs from 0.31 to 0.91 of its height: sized so that it sits just
+  // round the drawn cloth (which hangs from 0.56 to 1.56), a little behind it (its screen is 0.04 of its width in
+  // front of its middle)
+  const H = (PERDE.bottom + PERDE.h / 2) / 0.61;
+  const place = new THREE.Mesh(new THREE.BoxGeometry(H * 1.2, H, 0.3).translate(0, H / 2, -0.11), new THREE.MeshBasicMaterial({ visible: false }));
+  return swapModel('/models/karagoz/hayal-perdesi.glb', place, { fit: 'h', keep: cloth });
+}
+
 function booth(lit: boolean) {
   const g = new THREE.Group();
   const wood = mat('#8B5A2B', 0.55);
@@ -191,8 +207,8 @@ function parcel() {
 
 /** Things standing on the page (page widths). */
 export const KARAGOZ_PROPS: Record<string, () => THREE.Object3D> = {
-  hayalPerdesi: () => onPage(booth(true)),
-  hayalPerdesiSonuk: () => onPage(booth(false)),
+  hayalPerdesi: () => onPage(boothModel(true)),
+  hayalPerdesiSonuk: () => onPage(boothModel(false)),
   perdeIsigi: () => onPage(glow(), PAGE, false),
   gazLambasi: () => onPage(lamp()),
   paket: () => onPage(parcel()),

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { tulip } from '../art/kit';
 import { Pen } from '../art/pen';
 import { loadGltf } from '../home3d/actors';
+import { swapModel } from './swap';
 import { HORSE_HELD, HORSE_PROPS } from './horses';
 import { ROOM_PROPS } from './room';
 import { VAPUR_HELD, VAPUR_PROPS } from './vapur';
@@ -259,6 +260,8 @@ export const PROPS: Record<string, () => THREE.Object3D> = {
   sutKasesi: bowl,
   tarcin: shaker,
   bed: () => bed(0.58, 0.25),
+  // Davulcu Dede's bed: the model made for the book, its head to the left like the drawn one
+  yatak: () => swapModel('/models/davulcu/yatak.glb', bed(0.58, 0.25), { rotY: 90 }),
   blanket: () => blanket(0.3, 0.26),
   nightstand,
   bench: () => bench(),
@@ -372,6 +375,15 @@ export const HELD: Record<string, () => THREE.Object3D> = {
     const g = glbHeld('/models/firin/bozuk-para.glb', 0.0028, { word: 'para', hand: 'R' });
     g.rotation.x = -1.2;
     g.scale.setScalar(1);
+    return g;
+  },
+  /** The cinnamon shaker in Can's hand, a little bigger than on the table so it shows while he shakes it. */
+  tarcinEl: () => {
+    const g = new THREE.Group();
+    const k = shaker();
+    k.scale.setScalar(1.6);
+    g.add(k);
+    g.userData = { word: 'tarçın', hand: 'R' };
     return g;
   },
   makarnaPaketi: () => { const g = new THREE.Group(); g.add(PROPS.makarna()); g.userData = { word: 'makarna', atHeight: 0.4, ahead: 0.22 }; return g; },

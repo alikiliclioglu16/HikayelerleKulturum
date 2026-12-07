@@ -1885,7 +1885,7 @@ export class BookScene {
       const prop = spec.id ? this.things.get(spec.id) : undefined;
       if (!prop || !spec.id) continue;
       const f = spec.from ?? [0, 0, 0];
-      starts.set(spec.id, { pose: {}, root: { x: f[0], y: f[1], z: f[2], rotY: 0, lie: 0, show: spec.hidden ? 0 : 1, tilt: 0, glow: 0.45, dim: 1 }, eyes: 1, look: null });
+      starts.set(spec.id, { pose: {}, root: { x: f[0], y: f[1], z: f[2], rotY: 0, lie: 0, show: spec.hidden ? 0 : 1, tilt: 0, glow: 0.45, dim: 1, op: spec.op ?? 1 }, eyes: 1, look: null });
       prop.calm = this.reducedMotion;
       prop.onBurst = (at, half, k) => this.sparkles.burst(at, half, Math.max(3, Math.round(30 * k)), 1.1 * Math.max(0.4, k));
       prop.onRain = (at, width, seconds) => this.rain.start(at, Math.max(0.22, width), seconds, PAGE_TOP + 0.005);
@@ -2032,6 +2032,8 @@ export class BookScene {
               ? procActorFrom(crayonWriting(spec.label ?? '', spec.color ?? '#2B4C9A', spec.w ?? 0.2, spec.d ?? spec.w ?? 0.2))
               : spec.proc === 'panel'
               ? procActorFrom(picturePanel(await loadPicture(spec.decal!), spec.w ?? 0.3, { pivot: spec.pivot, unlit: spec.unlit, stick: spec.stick, sy: spec.sy }))
+              : spec.proc === 'sahne'
+              ? this.backdropActor(await loadPicture(spec.decal!), spec.ground ? await loadPicture(spec.ground) : null)
               : spec.proc === 'tablet'
               ? procActorFrom(this.tablet())
               : spec.proc === 'bubble'
@@ -2057,6 +2059,42 @@ export class BookScene {
         this.placeModel(actor, spec, this.dur(wait));
       }),
     );
+  }
+
+  /**
+   * A second backdrop for the page (`proc: "sahne"`, placed at x 0, z 0): the picture stands exactly where the page's
+   * own backdrop stands, a hair in front of it, and its floor lies a hair above the page's floor, so fading it in
+   * (the "fadeIn" act) turns the street into the inside of the shop.
+   */
+  private backdropActor(tex: THREE.Texture, ground: THREE.Texture | null): Actor {
+    const g = new THREE.Group();
+    const at = this.pagePoint(0, 0);
+    const img = tex.image as { width: number; height: number };
+    const height = (PAGE_W * img.height) / img.width;
+    const wall = new THREE.Mesh(
+      new THREE.PlaneGeometry(PAGE_W, height).translate(0, height / 2, 0),
+      new THREE.MeshLambertMaterial({ map: tex, side: THREE.DoubleSide }),
+    );
+    wall.receiveShadow = true;
+    wall.position.set(0, PAGE_TOP + 0.002 - at.y, -PAGE_D / 2 + 0.006 - at.z);
+    wall.renderOrder = 1;
+    g.add(wall);
+    if (ground) {
+      const depth = PAGE_D - 0.006;
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(PAGE_W, depth).rotateX(-Math.PI / 2),
+        new THREE.MeshLambertMaterial({ map: ground, transparent: true, depthWrite: false }),
+      );
+      floor.receiveShadow = true;
+      floor.position.set(0, PAGE_TOP + 0.0016 - at.y, -PAGE_D / 2 + 0.004 + depth / 2 - at.z);
+      floor.renderOrder = 1;
+      g.add(floor);
+    }
+    const actor = procActorFrom(g);
+    // not a thing to tap: the page's own backdrop keeps its words
+    actor.hit.scale.setScalar(0.001);
+    actor.height = 0.1;
+    return actor;
   }
 
   /** Start downloading models for a page that will be shown soon. */

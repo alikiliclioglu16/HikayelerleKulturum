@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { PAGE } from './horses';
+import { swapModel } from './swap';
 
 /**
  * Doğu Ekspresi ile Kars'a: the view sliding by in the compartment window, the compartment's red seats that turn
@@ -407,17 +408,18 @@ export const TREN_PROPS: Record<string, () => THREE.Object3D> = {
   pencereBozkir: () => windowView(VIEW('bozkir'), WIN.w, WIN.h),
   pencereKarli: () => windowView(VIEW('karli'), WIN.w, WIN.h),
   pencereGece: () => windowView(VIEW('bozkir'), WIN.w, WIN.h, '#3C4677'),
-  koltuk: () => onPage(seat()),
-  koltukYatak: () => onPage(seat(true)),
+  // the models made for the book, turned to face the way the drawn ones face (+x for a seat, +z for a sled)
+  koltuk: () => onPage(swapModel('/models/tren/kompartiman-koltuk.glb', seat(), { rotY: 90, fit: 'w' })),
+  koltukYatak: () => onPage(swapModel('/models/tren/kompartiman-yatak.glb', seat(true), { rotY: 90, fit: 'w' })),
   trenMasasi: () => onPage(foldTable()),
   piknik: () => onPage(picnic()),
   saklamaKabi: () => onPage(lunchBox()),
   kutuOyunu: () => onPage(gameBox()),
   defter: () => onPage(sketchbook()),
   trenResmi: () => onPage(trainDrawing()),
-  kizak: () => onPage(sled()),
-  atliKizak: () => onPage(horseSled()),
-  kardanAdam: () => onPage(snowman()),
+  kizak: () => onPage(swapModel('/models/tren/cocuk-kizagi.glb', sled(), { rotY: 90 })),
+  atliKizak: () => onPage(swapModel('/models/tren/atli-kizak.glb', horseSled(), { rotY: 90 })),
+  kardanAdam: () => onPage(swapModel('/models/tren/kardan-adam.glb', snowman(), { fit: 'h' })),
   nefes: () => onPage(breath()),
   salepTepsisi: () => onPage(salepTray()),
   sini: () => onPage(lowTable()),
@@ -431,7 +433,7 @@ function held(o: THREE.Object3D, data: Record<string, unknown>, s = PAGE) {
 
 /** Things held in the hands (see HELD in props.ts). */
 export const TREN_HELD: Record<string, () => THREE.Object3D> = {
-  durbun: () => held(binoculars(), { word: 'dürbün', hand: 'R' }, PAGE * 1.3),
+  durbun: () => held(swapModel('/models/tren/durbun.glb', binoculars()), { word: 'dürbün', hand: 'R' }, PAGE * 1.3),
   defterEl: () => held(sketchbook(), { word: 'defter', atHeight: 0.32, ahead: 0.16 }, PAGE * 1.2),
   trenResmiEl: () => held(trainDrawing(), { word: 'resim', atHeight: 0.32, ahead: 0.16 }, PAGE * 1.2),
   salep: () => held(salepCup(), { word: 'salep', atHeight: 0.34, ahead: 0.16 }, PAGE * 1.4),

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { PAGE } from './horses';
+import { swapModel } from './swap';
 
 /**
  * Dedemin Köyünde İmece: the village things drawn in code — the family car, chickens, the wheat field and its
@@ -266,7 +267,7 @@ function water(len: number, width: number, standing = false) {
 /* ---------------- chickens ---------------- */
 
 /** A plump hen: white or brown, red comb and wattle, yellow beak and legs. Faces +z. */
-function hen(color = '#F5F1E8') {
+function henDrawn(color = '#F5F1E8') {
   const g = new THREE.Group();
   const feathers = mat(color, 0.85);
   const body = ball(0.17, feathers);
@@ -301,40 +302,8 @@ function hen(color = '#F5F1E8') {
 
 const STALK = '#D9B24C';
 const EAR = '#E8C35A';
-/** A strip of standing wheat `w` × `d` metres: hundreds of stalks with heavy ears, slightly bent. */
-function wheatField(w = 2.8, d = 0.45, h = 0.85, seed = 3) {
-  const g = new THREE.Group();
-  const r = rng(seed);
-  const n = Math.round(w * d * 330);
-  const stalkGeo = new THREE.CylinderGeometry(0.006, 0.009, 1, 4);
-  stalkGeo.translate(0, 0.5, 0);
-  const earGeo = new THREE.CapsuleGeometry(0.018, 0.08, 3, 6);
-  const stalks = new THREE.InstancedMesh(stalkGeo, mat(STALK, 0.8), n);
-  const ears = new THREE.InstancedMesh(earGeo, mat(EAR, 0.7), n);
-  const m = new THREE.Matrix4();
-  const q = new THREE.Quaternion();
-  const e = new THREE.Euler();
-  for (let i = 0; i < n; i++) {
-    const x = (r() - 0.5) * w;
-    const z = (r() - 0.5) * d;
-    const hh = h * (0.85 + r() * 0.3);
-    e.set((r() - 0.5) * 0.25, 0, (r() - 0.5) * 0.25);
-    q.setFromEuler(e);
-    m.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(1, hh, 1));
-    stalks.setMatrixAt(i, m);
-    const top = new THREE.Vector3(0, hh, 0).applyQuaternion(q).add(new THREE.Vector3(x, 0, z));
-    e.set(e.x + 0.35, r() * 6, e.z);
-    q.setFromEuler(e);
-    m.compose(top, q, new THREE.Vector3(1, 1, 1));
-    ears.setMatrixAt(i, m);
-  }
-  stalks.castShadow = ears.castShadow = true;
-  g.add(stalks, ears);
-  return g;
-}
-
 /** A sheaf of wheat standing up, tied in the middle. */
-function sheaf(seed = 5) {
+function sheafDrawn(seed = 5) {
   const g = new THREE.Group();
   const r = rng(seed);
   const stalk = mat(STALK, 0.8);
@@ -379,10 +348,44 @@ function sheaves() {
   return g;
 }
 
+
+/* ---------------- the models made for the book in place of the drawn ones ---------------- */
+const KOY = '/models/koy/';
+function hen(color = '#F5F1E8') {
+  return swapModel(KOY + 'tavuk.glb', henDrawn(color));
+}
+function sheaf(seed = 5) {
+  return swapModel(KOY + 'bugday-demet.glb', sheafDrawn(seed), { fit: 'h' });
+}
+/** The sickle: blade to +x like the drawn one. */
+function sickle() {
+  return swapModel(KOY + 'orak.glb', sickleDrawn(), { fit: 'h', rotY: 180 });
+}
+function sack(flour = false, open = false) {
+  return swapModel(KOY + 'cuval.glb', sackDrawn(flour, open));
+}
+function tandir() {
+  return swapModel(KOY + 'tandir.glb', tandirDrawn(), { fit: 'h' });
+}
+/** The wheat field: clumps of wheat in two staggered rows over the drawn field's ground. */
+function wheatFieldModel(w = 2.8, d = 0.45, h = 0.85) {
+  const g = new THREE.Group();
+  const n = 7;
+  for (let row = 0; row < 2; row++)
+    for (let i = 0; i < n; i++) {
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(w / n * 1.25, h * (0.92 + ((i * 7 + row * 3) % 5) * 0.04), d * 0.7), new THREE.MeshBasicMaterial({ visible: false }));
+      stand.geometry.translate(0, (stand.geometry.parameters.height) / 2, 0);
+      const c = swapModel(KOY + 'bugday-tarla.glb', stand, { fit: 'h', rotY: (i * 47 + row * 90) % 360 });
+      c.position.set(-w / 2 + (i + 0.5 + row * 0.5) * (w / n) - (row ? w / n / 4 : 0), 0, (row - 0.5) * d * 0.5);
+      g.add(c);
+    }
+  return g;
+}
+
 /* ---------------- tools, baskets, water ---------------- */
 
 /** A sickle: a wooden handle and a curved steel blade. Held in the right hand, blade forward. */
-function sickle() {
+function sickleDrawn() {
   const g = new THREE.Group();
   const handle = cyl(0.016, 0.018, 0.16, mat('#8B5A2B', 0.6), 8);
   handle.position.y = 0.08;
@@ -465,7 +468,7 @@ function glasses(n = 6) {
 /* ---------------- grain, sacks, the mill ---------------- */
 
 /** A grain sack, tied at the top. `flour`: white and dusty. */
-function sack(flour = false, open = false) {
+function sackDrawn(flour = false, open = false) {
   const g = new THREE.Group();
   const cloth = mat(flour ? '#F1ECE0' : '#C8AA78', 0.95);
   const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.25, 6, 16), cloth);
@@ -603,7 +606,7 @@ function fence(len = 1.6) {
 /* ---------------- the tandır and the bread ---------------- */
 
 /** A clay tandır: a wide round oven, its mouth glowing, a lid leaning beside it. */
-function tandir() {
+function tandirDrawn() {
   const g = new THREE.Group();
   const clay = mat('#B98A5E', 0.85);
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.65, 28, 1, true), clay);
@@ -649,6 +652,17 @@ function trough(withDough = true) {
   dough.position.y = 0.5;
   g.add(base, bottom, t);
   if (withDough) g.add(dough);
+  return g;
+}
+/** The kneading trough made for the book, set on the drawn trough's wooden stand (the dough is a thing of its own). */
+function troughModel() {
+  const g = new THREE.Group();
+  const drawn = trough(false);
+  const base = drawn.children[0];
+  const bowl = new THREE.Group();
+  drawn.children.slice(1).forEach((c) => bowl.add(c));
+  g.add(base);
+  g.add(swapModel(KOY + 'hamur-teknesi.glb', bowl, { fit: 'w' }));
   return g;
 }
 /** The dough alone (kneaded in the trough, then baked). */
@@ -740,7 +754,7 @@ export const KOY_PROPS: Record<string, () => THREE.Object3D> = {
   suAkisi: () => water(0.3, 0.05, true),
   tavuk: () => onPage(hen(), PAGE * 0.6),
   tavukKahve: () => onPage(hen('#B5652B'), PAGE * 0.6),
-  bugdayTarlasi: () => onPage(wheatField()),
+  bugdayTarlasi: () => onPage(wheatFieldModel()),
   bugdayDemetleri: () => onPage(sheaves()),
   bugdayDemeti: () => onPage(sheaf()),
   orakYerde: () => {
@@ -757,13 +771,13 @@ export const KOY_PROPS: Record<string, () => THREE.Object3D> = {
   cuvallar: () => onPage(sackStack()),
   unCuvali: () => onPage(sack(true, true)),
   harman: () => onPage(threshing()),
-  degirmenTasi: () => onPage(millBase()),
+  degirmenTasi: () => onPage(swapModel(KOY + 'degirmen-tasi.glb', millBase(), { fit: 'w' })),
   degirmenUstTasi: () => onPage(millTop()),
   unYigini: () => onPage(flourHeap()),
   cit: () => onPage(fence()),
   tandir: () => onPage(tandir()),
-  hamurTeknesi: () => onPage(trough()),
-  tekneBos: () => onPage(trough(false)),
+  hamurTeknesi: () => onPage(troughModel()),
+  tekneBos: () => onPage(troughModel()),
   hamurTopu: () => onPage(doughBall()),
   tandirEkmekleri: () => onPage(breads()),
   baston: () => onPage(stick()),

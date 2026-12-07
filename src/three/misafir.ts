@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { PAGE } from './horses';
+import { swapModel } from './swap';
 
 /**
  * Kapıdaki Yolcu: a rainy evening at grandma's in İzmir — falling rain in a doorway and in the street, the coat
@@ -149,6 +150,13 @@ function slippers(color = '#C2185B') {
   return g;
 }
 /** A big open umbrella on a crooked handle. */
+/** The coat stand made for the book; the coats hung on the drawn one stay on it. */
+function coatStandModel(coats: boolean) {
+  const drawn = coatStand(coats);
+  const bare = coatStand(false);
+  const hung = drawn.children.slice(bare.children.length);
+  return swapModel('/models/misafir/portmanto.glb', drawn, { fit: 'h', keep: hung });
+}
 function umbrella(color = '#1F5F8B') {
   const g = new THREE.Group();
   const shaft = cyl(0.01, 0.01, 0.95, mat('#2B2B2B', 0.4, 0.5), 8);
@@ -406,12 +414,12 @@ function stove() {
 }
 
 export const MISAFIR_PROPS: Record<string, () => THREE.Object3D> = {
-  ocak: () => onPage(stove()),
+  ocak: () => onPage(swapModel('/models/misafir/ocak-tencereli.glb', stove(), { fit: 'h' })),
   yagmurKapi: () => rain(0.3, 0.56),
   yagmurPencere: () => rain(0.2, 0.36),
   yagmurSokak: () => rain(1.0, 0.85),
-  portmanto: () => onPage(coatStand()),
-  portmantoBos: () => onPage(coatStand(false)),
+  portmanto: () => onPage(coatStandModel(true)),
+  portmantoBos: () => onPage(coatStandModel(false)),
   ayakkabilar: () => onPage(shoes()),
   ayakkabilarKirmizi: () => onPage(shoes('#B23A2E')),
   terlikler: () => onPage(slippers()),
@@ -448,7 +456,7 @@ function coatFolded(color = '#3B4A63') {
 
 /** Things held in the hands (see HELD in props.ts). */
 export const MISAFIR_HELD: Record<string, () => THREE.Object3D> = {
-  semsiye: () => held(umbrella(), { word: 'şemsiye', hand: 'R' }),
+  semsiye: () => held(swapModel('/models/misafir/semsiye.glb', umbrella(), { fit: 'h' }), { word: 'şemsiye', hand: 'R' }),
   terlikEl: () => held(slippers('#1E88E5'), { word: 'terlik', atHeight: 0.3, ahead: 0.16 }),
   battaniye: () => held(blanket(), { word: 'battaniye', atHeight: 0.3, ahead: 0.18 }),
   ekmekSepetiEl: () => held(breadBasket(), { word: 'ekmek', atHeight: 0.32, ahead: 0.18 }),

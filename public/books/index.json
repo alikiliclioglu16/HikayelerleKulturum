@@ -24,39 +24,105 @@
         "live": {
           "regions": [
             {
-              "kind": "glow",
+              "kind": "sway",
               "at": [
-                0.76,
-                0.59
+                0.36,
+                0.45
               ],
               "r": [
-                0.04,
-                0.035
+                0.15,
+                0.32
               ],
-              "amp": 0.35,
+              "pivot": [
+                0.36,
+                0.13
+              ],
+              "amp": 0.025,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.66,
+                0.42
+              ],
+              "r": [
+                0.13,
+                0.3
+              ],
+              "pivot": [
+                0.66,
+                0.13
+              ],
+              "amp": 0.03,
+              "speed": 1.6,
+              "phase": 1.5
+            },
+            {
+              "kind": "flutter",
+              "at": [
+                0.5,
+                0.86
+              ],
+              "r": [
+                0.3,
+                0.04
+              ],
+              "amp": 0.004,
+              "speed": 2.4,
+              "phase": 0
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.45,
+                0.14
+              ],
+              "r": [
+                0.3,
+                0.05
+              ],
+              "amp": 0.004,
+              "speed": 1.8,
+              "phase": 0
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.4,
+                0.43
+              ],
+              "r": [
+                0.07,
+                0.04
+              ],
+              "amp": 0.3,
               "speed": 2.0,
-              "color": "#FFF2C2"
+              "phase": 0,
+              "color": "#FFD1E8"
             }
           ],
           "twinkles": [
             [
-              0.33,
-              0.42
+              0.4,
+              0.45
             ],
             [
-              0.76,
-              0.62
+              0.3,
+              0.86
             ],
             [
-              0.5,
-              0.68
+              0.7,
+              0.86
             ],
             [
-              0.2,
-              0.25
+              0.55,
+              0.16
             ]
           ]
-        }
+        },
+        "scene": "art/p6-arka.webp"
       },
       "carpet": {
         "motif": "elibelinde",
@@ -84,26 +150,107 @@
         "src": "kapak.webp",
         "model": "/models/kapak/nasreddin-hoca-kazan.glb",
         "live": {
-          "regions": [],
+          "regions": [
+            {
+              "kind": "sway",
+              "at": [
+                0.44,
+                0.52
+              ],
+              "r": [
+                0.12,
+                0.2
+              ],
+              "pivot": [
+                0.44,
+                0.28
+              ],
+              "amp": 0.02,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.18,
+                0.5
+              ],
+              "r": [
+                0.1,
+                0.2
+              ],
+              "pivot": [
+                0.18,
+                0.18
+              ],
+              "amp": 0.03,
+              "speed": 1.3,
+              "phase": 1.0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.7,
+                0.5
+              ],
+              "r": [
+                0.1,
+                0.22
+              ],
+              "pivot": [
+                0.7,
+                0.2
+              ],
+              "amp": 0.03,
+              "speed": 1.5,
+              "phase": 2.2
+            },
+            {
+              "kind": "hop",
+              "at": [
+                0.66,
+                0.17
+              ],
+              "r": [
+                0.09,
+                0.07
+              ],
+              "amp": 0.007,
+              "speed": 2.0,
+              "phase": 0
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.34,
+                0.3
+              ],
+              "r": [
+                0.12,
+                0.05
+              ],
+              "amp": 0.35,
+              "speed": 2.0,
+              "phase": 0,
+              "color": "#FFB05A"
+            }
+          ],
           "twinkles": [
             [
-              0.42,
-              0.25
+              0.34,
+              0.32
             ],
             [
-              0.62,
-              0.18
+              0.66,
+              0.2
             ],
             [
-              0.3,
-              0.3
-            ],
-            [
-              0.5,
-              0.62
+              0.44,
+              0.68
             ]
           ]
-        }
+        },
+        "scene": "art/p7-arka.webp"
       },
       "pages": 8,
       "carpet": {
@@ -136,83 +283,105 @@
         "live": {
           "regions": [
             {
-              "kind": "glow",
+              "kind": "sway",
               "at": [
-                0.79,
-                0.585
+                0.56,
+                0.48
               ],
               "r": [
-                0.065,
+                0.26,
+                0.26
+              ],
+              "pivot": [
+                0.56,
+                0.2
+              ],
+              "amp": 0.018,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.73,
+                0.84
+              ],
+              "r": [
+                0.06,
                 0.05
               ],
-              "amp": 0.45,
+              "amp": 0.5,
               "speed": 2.0,
+              "phase": 0,
               "color": "#FFE58A"
             },
             {
-              "kind": "glow",
+              "kind": "bob",
               "at": [
-                0.33,
-                0.14
+                0.55,
+                0.13
               ],
               "r": [
-                0.045,
-                0.03
+                0.32,
+                0.05
               ],
-              "amp": 0.6,
-              "speed": 3.0,
-              "color": "#FFD24D"
+              "amp": 0.005,
+              "speed": 2.0,
+              "phase": 0
             },
             {
-              "kind": "glow",
+              "kind": "flutter",
               "at": [
-                0.5,
-                0.14
+                0.2,
+                0.84
               ],
               "r": [
-                0.045,
-                0.03
+                0.15,
+                0.08
               ],
-              "amp": 0.6,
-              "speed": 3.0,
-              "phase": 2.1,
-              "color": "#FFD24D"
+              "amp": 0.004,
+              "speed": 1.8,
+              "phase": 0
             },
             {
-              "kind": "glow",
+              "kind": "sway",
               "at": [
-                0.66,
-                0.14
+                0.85,
+                0.55
               ],
               "r": [
-                0.045,
-                0.03
+                0.05,
+                0.08
               ],
-              "amp": 0.6,
-              "speed": 3.0,
-              "phase": 4.2,
-              "color": "#FFD24D"
+              "pivot": [
+                0.85,
+                0.48
+              ],
+              "amp": 0.06,
+              "speed": 1.8,
+              "phase": 1
             }
           ],
           "twinkles": [
             [
-              0.33,
-              0.16
+              0.73,
+              0.84
             ],
             [
-              0.5,
-              0.16
+              0.45,
+              0.13
             ],
             [
-              0.66,
-              0.16
+              0.65,
+              0.13
             ],
             [
-              0.79,
-              0.6
+              0.2,
+              0.85
             ]
           ]
-        }
+        },
+        "scene": "art/p7-arka.webp"
       },
       "carpet": {
         "motif": "hayat-agaci",
@@ -245,134 +414,146 @@
         "live": {
           "regions": [
             {
-              "kind": "glow",
+              "kind": "sway",
               "at": [
-                0.194,
+                0.24,
+                0.42
+              ],
+              "r": [
+                0.1,
+                0.25
+              ],
+              "pivot": [
+                0.24,
+                0.15
+              ],
+              "amp": 0.03,
+              "speed": 1.6,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.48,
+                0.42
+              ],
+              "r": [
+                0.1,
+                0.25
+              ],
+              "pivot": [
+                0.48,
+                0.15
+              ],
+              "amp": 0.03,
+              "speed": 1.6,
+              "phase": 1.2
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.74,
+                0.42
+              ],
+              "r": [
+                0.1,
+                0.25
+              ],
+              "pivot": [
+                0.74,
+                0.15
+              ],
+              "amp": 0.03,
+              "speed": 1.6,
+              "phase": 2.4
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.4,
+                0.78
+              ],
+              "r": [
+                0.1,
+                0.06
+              ],
+              "amp": 0.01,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.72,
+                0.8
+              ],
+              "r": [
+                0.08,
+                0.06
+              ],
+              "amp": 0.01,
+              "speed": 1.4,
+              "phase": 1.7
+            },
+            {
+              "kind": "flutter",
+              "at": [
+                0.16,
                 0.7
               ],
               "r": [
-                0.04,
-                0.03
+                0.1,
+                0.05
               ],
-              "amp": 0.55,
-              "speed": 2.4,
-              "phase": 0,
-              "color": "#FFFFFF"
+              "amp": 0.005,
+              "speed": 2.6,
+              "phase": 0
             },
             {
-              "kind": "glow",
+              "kind": "flutter",
               "at": [
-                0.24,
-                0.65
+                0.82,
+                0.7
               ],
               "r": [
-                0.04,
-                0.03
+                0.1,
+                0.05
               ],
-              "amp": 0.55,
-              "speed": 2.4,
-              "phase": 1.2,
-              "color": "#FF6A6A"
+              "amp": 0.005,
+              "speed": 2.6,
+              "phase": 1
             },
             {
-              "kind": "glow",
+              "kind": "flutter",
               "at": [
-                0.144,
-                0.626
+                0.5,
+                0.86
               ],
               "r": [
-                0.04,
-                0.03
+                0.3,
+                0.04
               ],
-              "amp": 0.55,
+              "amp": 0.004,
               "speed": 2.4,
-              "phase": 2.4,
-              "color": "#FF6A6A"
-            },
-            {
-              "kind": "glow",
-              "at": [
-                0.81,
-                0.704
-              ],
-              "r": [
-                0.04,
-                0.03
-              ],
-              "amp": 0.55,
-              "speed": 2.4,
-              "phase": 0.6,
-              "color": "#FF6A6A"
-            },
-            {
-              "kind": "glow",
-              "at": [
-                0.764,
-                0.636
-              ],
-              "r": [
-                0.04,
-                0.03
-              ],
-              "amp": 0.55,
-              "speed": 2.4,
-              "phase": 1.8,
-              "color": "#FFFFFF"
-            },
-            {
-              "kind": "glow",
-              "at": [
-                0.724,
-                0.607
-              ],
-              "r": [
-                0.04,
-                0.03
-              ],
-              "amp": 0.55,
-              "speed": 2.4,
-              "phase": 3.0,
-              "color": "#FF6A6A"
-            },
-            {
-              "kind": "glow",
-              "at": [
-                0.87,
-                0.611
-              ],
-              "r": [
-                0.04,
-                0.03
-              ],
-              "amp": 0.55,
-              "speed": 2.4,
-              "phase": 4.2,
-              "color": "#FF6A6A"
+              "phase": 0
             }
           ],
           "twinkles": [
             [
-              0.19,
-              0.72
-            ],
-            [
-              0.81,
-              0.72
-            ],
-            [
-              0.5,
-              0.83
-            ],
-            [
-              0.3,
-              0.86
+              0.4,
+              0.8
             ],
             [
               0.7,
-              0.86
+              0.82
+            ],
+            [
+              0.5,
+              0.16
             ]
           ]
-        }
+        },
+        "scene": "art/p6-arka.webp"
       },
       "carpet": {
         "motif": "yildiz",
@@ -400,7 +581,105 @@
         "color": "#1F7FA8",
         "motif": "ebru",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/ebru.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "sway",
+              "at": [
+                0.2,
+                0.5
+              ],
+              "r": [
+                0.11,
+                0.24
+              ],
+              "pivot": [
+                0.2,
+                0.2
+              ],
+              "amp": 0.025,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.84,
+                0.5
+              ],
+              "r": [
+                0.1,
+                0.22
+              ],
+              "pivot": [
+                0.84,
+                0.24
+              ],
+              "amp": 0.025,
+              "speed": 1.5,
+              "phase": 1.6
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.5,
+                0.68
+              ],
+              "r": [
+                0.1,
+                0.1
+              ],
+              "amp": 0.004,
+              "speed": 1.2,
+              "phase": 0
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.45,
+                0.21
+              ],
+              "r": [
+                0.22,
+                0.08
+              ],
+              "amp": 0.25,
+              "speed": 1.6,
+              "phase": 0,
+              "color": "#9FD8FF"
+            },
+            {
+              "kind": "flutter",
+              "at": [
+                0.42,
+                0.87
+              ],
+              "r": [
+                0.18,
+                0.05
+              ],
+              "amp": 0.004,
+              "speed": 2.0,
+              "phase": 0
+            }
+          ],
+          "twinkles": [
+            [
+              0.45,
+              0.22
+            ],
+            [
+              0.3,
+              0.24
+            ],
+            [
+              0.55,
+              0.86
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "su-yolu",
@@ -427,7 +706,142 @@
         "color": "#B8652B",
         "motif": "simit",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/mahalle-firini.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "sway",
+              "at": [
+                0.68,
+                0.62
+              ],
+              "r": [
+                0.12,
+                0.18
+              ],
+              "pivot": [
+                0.68,
+                0.4
+              ],
+              "amp": 0.02,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.2,
+                0.45
+              ],
+              "r": [
+                0.08,
+                0.24
+              ],
+              "pivot": [
+                0.2,
+                0.14
+              ],
+              "amp": 0.025,
+              "speed": 1.4,
+              "phase": 1
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.36,
+                0.43
+              ],
+              "r": [
+                0.08,
+                0.22
+              ],
+              "pivot": [
+                0.36,
+                0.14
+              ],
+              "amp": 0.03,
+              "speed": 1.6,
+              "phase": 2
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.57,
+                0.55
+              ],
+              "r": [
+                0.08,
+                0.06
+              ],
+              "amp": 0.35,
+              "speed": 2.0,
+              "phase": 0,
+              "color": "#FFC46B"
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.43,
+                0.74
+              ],
+              "r": [
+                0.06,
+                0.03
+              ],
+              "amp": 0.5,
+              "speed": 1.5,
+              "phase": 0,
+              "color": "#FFE39A"
+            },
+            {
+              "kind": "flutter",
+              "at": [
+                0.5,
+                0.92
+              ],
+              "r": [
+                0.32,
+                0.04
+              ],
+              "amp": 0.004,
+              "speed": 1.8,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.82,
+                0.3
+              ],
+              "r": [
+                0.07,
+                0.07
+              ],
+              "pivot": [
+                0.82,
+                0.2
+              ],
+              "amp": 0.05,
+              "speed": 1.8,
+              "phase": 0
+            }
+          ],
+          "twinkles": [
+            [
+              0.57,
+              0.56
+            ],
+            [
+              0.43,
+              0.74
+            ],
+            [
+              0.15,
+              0.85
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "pitrak",
@@ -454,7 +868,112 @@
         "color": "#C9773A",
         "motif": "balon",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/kapadokya.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "bob",
+              "at": [
+                0.22,
+                0.85
+              ],
+              "r": [
+                0.05,
+                0.05
+              ],
+              "amp": 0.012,
+              "speed": 1.1,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.62,
+                0.72
+              ],
+              "r": [
+                0.13,
+                0.12
+              ],
+              "pivot": [
+                0.62,
+                0.55
+              ],
+              "amp": 0.035,
+              "speed": 1.2,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.68,
+                0.35
+              ],
+              "r": [
+                0.1,
+                0.2
+              ],
+              "pivot": [
+                0.68,
+                0.12
+              ],
+              "amp": 0.03,
+              "speed": 1.5,
+              "phase": 1
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.2,
+                0.5
+              ],
+              "r": [
+                0.1,
+                0.25
+              ],
+              "pivot": [
+                0.2,
+                0.15
+              ],
+              "amp": 0.02,
+              "speed": 1.4,
+              "phase": 2
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.4,
+                0.6
+              ],
+              "r": [
+                0.08,
+                0.12
+              ],
+              "pivot": [
+                0.4,
+                0.45
+              ],
+              "amp": 0.03,
+              "speed": 1.6,
+              "phase": 0.5
+            }
+          ],
+          "twinkles": [
+            [
+              0.22,
+              0.86
+            ],
+            [
+              0.62,
+              0.78
+            ],
+            [
+              0.4,
+              0.15
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "muska",
@@ -483,7 +1002,108 @@
         "color": "#2F7FC1",
         "motif": "marti",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/marti-simit.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "bob",
+              "at": [
+                0.72,
+                0.83
+              ],
+              "r": [
+                0.22,
+                0.07
+              ],
+              "amp": 0.012,
+              "speed": 1.3,
+              "phase": 0
+            },
+            {
+              "kind": "flutter",
+              "at": [
+                0.72,
+                0.83
+              ],
+              "r": [
+                0.22,
+                0.07
+              ],
+              "amp": 0.004,
+              "speed": 3.0,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.3,
+                0.45
+              ],
+              "r": [
+                0.14,
+                0.34
+              ],
+              "pivot": [
+                0.3,
+                0.1
+              ],
+              "amp": 0.02,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.72,
+                0.45
+              ],
+              "r": [
+                0.12,
+                0.33
+              ],
+              "pivot": [
+                0.72,
+                0.1
+              ],
+              "amp": 0.025,
+              "speed": 1.6,
+              "phase": 1.4
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.93,
+                0.36
+              ],
+              "r": [
+                0.05,
+                0.1
+              ],
+              "pivot": [
+                0.93,
+                0.48
+              ],
+              "amp": 0.06,
+              "speed": 1.4,
+              "phase": 0
+            }
+          ],
+          "twinkles": [
+            [
+              0.42,
+              0.56
+            ],
+            [
+              0.66,
+              0.48
+            ],
+            [
+              0.85,
+              0.86
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "su-yolu",
@@ -511,7 +1131,124 @@
         "color": "#2B2F5A",
         "motif": "davul",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/davulcu-dede.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "sway",
+              "at": [
+                0.3,
+                0.5
+              ],
+              "r": [
+                0.17,
+                0.32
+              ],
+              "pivot": [
+                0.3,
+                0.15
+              ],
+              "amp": 0.02,
+              "speed": 1.8,
+              "phase": 0
+            },
+            {
+              "kind": "hop",
+              "at": [
+                0.28,
+                0.42
+              ],
+              "r": [
+                0.06,
+                0.05
+              ],
+              "amp": 0.008,
+              "speed": 3.6,
+              "phase": 0
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.66,
+                0.5
+              ],
+              "r": [
+                0.05,
+                0.07
+              ],
+              "amp": 0.7,
+              "speed": 2.6,
+              "phase": 0,
+              "color": "#FF9F43"
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.66,
+                0.5
+              ],
+              "r": [
+                0.04,
+                0.08
+              ],
+              "pivot": [
+                0.66,
+                0.6
+              ],
+              "amp": 0.08,
+              "speed": 1.5,
+              "phase": 0
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.68,
+                0.86
+              ],
+              "r": [
+                0.04,
+                0.04
+              ],
+              "amp": 0.5,
+              "speed": 1.4,
+              "phase": 0,
+              "color": "#FFF6C8"
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.76,
+                0.42
+              ],
+              "r": [
+                0.1,
+                0.28
+              ],
+              "pivot": [
+                0.76,
+                0.12
+              ],
+              "amp": 0.025,
+              "speed": 1.6,
+              "phase": 1.2
+            }
+          ],
+          "twinkles": [
+            [
+              0.66,
+              0.5
+            ],
+            [
+              0.68,
+              0.86
+            ],
+            [
+              0.4,
+              0.8
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "yildiz",
@@ -540,7 +1277,133 @@
         "color": "#7B4FA0",
         "motif": "karagoz",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/karagoz-hacivat.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "sway",
+              "at": [
+                0.38,
+                0.58
+              ],
+              "r": [
+                0.1,
+                0.13
+              ],
+              "pivot": [
+                0.38,
+                0.76
+              ],
+              "amp": 0.07,
+              "speed": 1.6,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.64,
+                0.58
+              ],
+              "r": [
+                0.09,
+                0.13
+              ],
+              "pivot": [
+                0.64,
+                0.76
+              ],
+              "amp": 0.07,
+              "speed": 1.6,
+              "phase": 2
+            },
+            {
+              "kind": "flutter",
+              "at": [
+                0.18,
+                0.7
+              ],
+              "r": [
+                0.06,
+                0.22
+              ],
+              "amp": 0.004,
+              "speed": 1.5,
+              "phase": 0
+            },
+            {
+              "kind": "flutter",
+              "at": [
+                0.84,
+                0.7
+              ],
+              "r": [
+                0.06,
+                0.22
+              ],
+              "amp": 0.004,
+              "speed": 1.5,
+              "phase": 1.5
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.33,
+                0.22
+              ],
+              "r": [
+                0.1,
+                0.1
+              ],
+              "amp": 0.004,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.68,
+                0.22
+              ],
+              "r": [
+                0.1,
+                0.1
+              ],
+              "amp": 0.004,
+              "speed": 1.4,
+              "phase": 1.3
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.5,
+                0.6
+              ],
+              "r": [
+                0.28,
+                0.2
+              ],
+              "amp": 0.15,
+              "speed": 1.3,
+              "phase": 0,
+              "color": "#FFD27A"
+            }
+          ],
+          "twinkles": [
+            [
+              0.38,
+              0.6
+            ],
+            [
+              0.64,
+              0.6
+            ],
+            [
+              0.5,
+              0.8
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "goz",
@@ -569,7 +1432,105 @@
         "color": "#8A5530",
         "motif": "mangala",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/mangala.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "glow",
+              "at": [
+                0.5,
+                0.27
+              ],
+              "r": [
+                0.3,
+                0.06
+              ],
+              "amp": 0.35,
+              "speed": 2.4,
+              "phase": 0,
+              "color": "#FFE08A"
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.3,
+                0.55
+              ],
+              "r": [
+                0.1,
+                0.1
+              ],
+              "amp": 0.004,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.68,
+                0.56
+              ],
+              "r": [
+                0.12,
+                0.1
+              ],
+              "amp": 0.004,
+              "speed": 1.5,
+              "phase": 1.4
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.32,
+                0.68
+              ],
+              "r": [
+                0.14,
+                0.15
+              ],
+              "pivot": [
+                0.32,
+                0.45
+              ],
+              "amp": 0.02,
+              "speed": 1.2,
+              "phase": 0.6
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.62,
+                0.7
+              ],
+              "r": [
+                0.12,
+                0.15
+              ],
+              "pivot": [
+                0.62,
+                0.45
+              ],
+              "amp": 0.02,
+              "speed": 1.3,
+              "phase": 2
+            }
+          ],
+          "twinkles": [
+            [
+              0.4,
+              0.28
+            ],
+            [
+              0.6,
+              0.27
+            ],
+            [
+              0.5,
+              0.3
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "pitrak",
@@ -598,7 +1559,122 @@
         "color": "#5C8F3E",
         "motif": "imece",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/koyde-imece.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "flutter",
+              "at": [
+                0.3,
+                0.2
+              ],
+              "r": [
+                0.25,
+                0.08
+              ],
+              "amp": 0.004,
+              "speed": 1.8,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.5,
+                0.42
+              ],
+              "r": [
+                0.09,
+                0.25
+              ],
+              "pivot": [
+                0.5,
+                0.12
+              ],
+              "amp": 0.025,
+              "speed": 1.5,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.73,
+                0.4
+              ],
+              "r": [
+                0.1,
+                0.24
+              ],
+              "pivot": [
+                0.73,
+                0.12
+              ],
+              "amp": 0.025,
+              "speed": 1.5,
+              "phase": 1.4
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.25,
+                0.5
+              ],
+              "r": [
+                0.12,
+                0.32
+              ],
+              "pivot": [
+                0.25,
+                0.12
+              ],
+              "amp": 0.015,
+              "speed": 1.2,
+              "phase": 2
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.6,
+                0.71
+              ],
+              "r": [
+                0.12,
+                0.06
+              ],
+              "amp": 0.005,
+              "speed": 2.2,
+              "phase": 0
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.75,
+                0.88
+              ],
+              "r": [
+                0.1,
+                0.04
+              ],
+              "amp": 0.006,
+              "speed": 0.9,
+              "phase": 0
+            }
+          ],
+          "twinkles": [
+            [
+              0.3,
+              0.25
+            ],
+            [
+              0.55,
+              0.8
+            ],
+            [
+              0.75,
+              0.88
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "hayat-agaci",
@@ -628,7 +1704,127 @@
         "color": "#7A4F35",
         "motif": "misafir",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/yolcu-misafir.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "sway",
+              "at": [
+                0.26,
+                0.68
+              ],
+              "r": [
+                0.12,
+                0.08
+              ],
+              "pivot": [
+                0.26,
+                0.55
+              ],
+              "amp": 0.04,
+              "speed": 1.3,
+              "phase": 0
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.86,
+                0.74
+              ],
+              "r": [
+                0.05,
+                0.06
+              ],
+              "amp": 0.4,
+              "speed": 1.8,
+              "phase": 0,
+              "color": "#FFD27A"
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.69,
+                0.38
+              ],
+              "r": [
+                0.08,
+                0.22
+              ],
+              "pivot": [
+                0.69,
+                0.12
+              ],
+              "amp": 0.025,
+              "speed": 1.6,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.83,
+                0.38
+              ],
+              "r": [
+                0.08,
+                0.22
+              ],
+              "pivot": [
+                0.83,
+                0.12
+              ],
+              "amp": 0.025,
+              "speed": 1.6,
+              "phase": 1.3
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.84,
+                0.6
+              ],
+              "r": [
+                0.07,
+                0.08
+              ],
+              "amp": 0.004,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.4,
+                0.45
+              ],
+              "r": [
+                0.08,
+                0.24
+              ],
+              "pivot": [
+                0.4,
+                0.12
+              ],
+              "amp": 0.02,
+              "speed": 1.5,
+              "phase": 2.2
+            }
+          ],
+          "twinkles": [
+            [
+              0.86,
+              0.74
+            ],
+            [
+              0.26,
+              0.72
+            ],
+            [
+              0.6,
+              0.12
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "elibelinde",
@@ -657,7 +1853,115 @@
         "color": "#3B5C99",
         "motif": "tren",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/dogu-ekspresi.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "bob",
+              "at": [
+                0.62,
+                0.52
+              ],
+              "r": [
+                0.38,
+                0.22
+              ],
+              "amp": 0.0025,
+              "speed": 9.0,
+              "phase": 0
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.2,
+                0.5
+              ],
+              "r": [
+                0.06,
+                0.07
+              ],
+              "amp": 0.005,
+              "speed": 1.6,
+              "phase": 0
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.38,
+                0.5
+              ],
+              "r": [
+                0.06,
+                0.07
+              ],
+              "amp": 0.005,
+              "speed": 1.6,
+              "phase": 1
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.55,
+                0.5
+              ],
+              "r": [
+                0.06,
+                0.07
+              ],
+              "amp": 0.005,
+              "speed": 1.6,
+              "phase": 2
+            },
+            {
+              "kind": "flutter",
+              "at": [
+                0.25,
+                0.8
+              ],
+              "r": [
+                0.1,
+                0.08
+              ],
+              "amp": 0.003,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "glow",
+              "at": [
+                0.88,
+                0.62
+              ],
+              "r": [
+                0.06,
+                0.05
+              ],
+              "amp": 0.35,
+              "speed": 2.6,
+              "phase": 0,
+              "color": "#FFF2B0"
+            }
+          ],
+          "twinkles": [
+            [
+              0.2,
+              0.85
+            ],
+            [
+              0.6,
+              0.2
+            ],
+            [
+              0.9,
+              0.3
+            ],
+            [
+              0.4,
+              0.75
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "yildiz",
@@ -687,7 +1991,112 @@
         "color": "#1C7A5A",
         "motif": "market",
         "src": "kapak.webp",
-        "titled": false
+        "titled": false,
+        "model": "/models/kapak/turk-marketi.glb",
+        "live": {
+          "regions": [
+            {
+              "kind": "sway",
+              "at": [
+                0.55,
+                0.26
+              ],
+              "r": [
+                0.07,
+                0.07
+              ],
+              "pivot": [
+                0.55,
+                0.33
+              ],
+              "amp": 0.06,
+              "speed": 1.6,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.27,
+                0.45
+              ],
+              "r": [
+                0.12,
+                0.35
+              ],
+              "pivot": [
+                0.27,
+                0.08
+              ],
+              "amp": 0.02,
+              "speed": 1.4,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.6,
+                0.4
+              ],
+              "r": [
+                0.11,
+                0.3
+              ],
+              "pivot": [
+                0.6,
+                0.08
+              ],
+              "amp": 0.025,
+              "speed": 1.6,
+              "phase": 1.4
+            },
+            {
+              "kind": "bob",
+              "at": [
+                0.56,
+                0.66
+              ],
+              "r": [
+                0.1,
+                0.1
+              ],
+              "amp": 0.004,
+              "speed": 1.3,
+              "phase": 0
+            },
+            {
+              "kind": "sway",
+              "at": [
+                0.18,
+                0.64
+              ],
+              "r": [
+                0.1,
+                0.2
+              ],
+              "pivot": [
+                0.18,
+                0.32
+              ],
+              "amp": 0.02,
+              "speed": 1.2,
+              "phase": 2
+            }
+          ],
+          "twinkles": [
+            [
+              0.55,
+              0.28
+            ],
+            [
+              0.4,
+              0.82
+            ],
+            [
+              0.7,
+              0.82
+            ]
+          ]
+        }
       },
       "carpet": {
         "motif": "kocboynuzu",

@@ -211,6 +211,40 @@ export class PropActor {
 
   /** How bright this thing wants the room (the "dim" act). */
   dimLevel = 1;
+  private op = 1;
+  private opMats: { m: THREE.Material; o: number; t: boolean }[] | null = null;
+  private opKids = -1;
+  /**
+   * See-through (the "fadeIn"/"fadeOut" acts): its own copies of the materials (a model's materials can be shared
+   * with other copies of it), made when it first fades and again when its model has come in.
+   */
+  private fade(op: number) {
+    const kids = this.group.children.length;
+    if (op === this.op && kids === this.opKids) return;
+    if (!this.opMats || kids !== this.opKids) {
+      this.opMats = [];
+      this.group.traverse((n) => {
+        const mesh = n as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const list = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).map((m) => {
+          const c = m.clone();
+          this.opMats!.push({ m: c, o: m.opacity, t: m.transparent });
+          return c;
+        });
+        mesh.material = Array.isArray(mesh.material) ? list : list[0];
+      });
+      this.opKids = kids;
+    }
+    for (const { m, o, t } of this.opMats) {
+      const see = t || op < 0.999;
+      if (m.transparent !== see) {
+        m.transparent = see;
+        m.needsUpdate = true;
+      }
+      m.opacity = o * op;
+    }
+    this.op = op;
+  }
   private apply(s: State, dt: number) {
     this.dimLevel = s.root.dim ?? 1;
     const r = s.root;
@@ -218,7 +252,9 @@ export class PropActor {
     this.group.position.set(r.x, r.y, r.z);
     this.group.rotation.set(THREE.MathUtils.degToRad(r.lean ?? 0), THREE.MathUtils.degToRad(r.rotY), THREE.MathUtils.degToRad(r.tilt ?? 0));
     this.group.scale.setScalar(Math.max(0.001, show));
-    this.group.visible = show > 0.01;
+    const op = Math.max(0, Math.min(1, r.op ?? 1));
+    if (op < 0.999 || this.opMats) this.fade(op);
+    this.group.visible = show > 0.01 && op > 0.004;
     const shown = show > 0.5;
     if (this.wasShown && !shown && dt > 0) this.onGone?.(this.centre());
     this.wasShown = shown;

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { swapModel } from './swap';
 
 /**
  * Kapadokya'nın Güzel Atları: toy-like horses, the wire and the vet's things drawn in code. They stand in for the
@@ -260,18 +261,19 @@ function phone() {
 
 /** Things standing on the page (page widths). */
 export const HORSE_PROPS: Record<string, () => THREE.Object3D> = {
-  tayYatan: () => onPage(horseModels.tayYatan()),
-  tayAyakta: () => onPage(horseModels.tay()),
-  kisrakModel: () => onPage(horseModels.kisrak()),
+  // the models made for the book; the drawn horses keep their place while they come in
+  tayYatan: () => onPage(swapModel('/models/kapadokya/tay-yatan.glb', horseModels.tayYatan(), { fit: 'h' })),
+  tayAyakta: () => onPage(swapModel('/models/kapadokya/tay-ayakta.glb', horseModels.tay(), { fit: 'h' })),
+  kisrakModel: () => onPage(swapModel('/models/kapadokya/kisrak.glb', horseModels.kisrak(), { fit: 'h' })),
   tel: () => onPage(wire()),
-  vetCantasi: () => onPage(vetBag()),
+  vetCantasi: () => onPage(swapModel('/models/kapadokya/veteriner-cantasi.glb', vetBag())),
   matara: () => onPage(canteen()),
 };
 
 /** Things held in the hands (see HELD in props.ts). */
 export const HORSE_HELD: Record<string, () => THREE.Object3D> = {
   vetCantasi: () => {
-    const g = onPage(vetBag());
+    const g = onPage(swapModel('/models/kapadokya/veteriner-cantasi.glb', vetBag()));
     Object.assign(g.userData, { word: 'veteriner çantası', hand: 'R' });
     return g;
   },

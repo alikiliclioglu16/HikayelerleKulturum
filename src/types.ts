@@ -63,6 +63,14 @@ export interface PageModel {
   /** A picture laid on the model's top face (e.g. an ebru pattern on a blank sheet of paper), or the picture of a
    * `proc: "sheet"` (a flat picture lying on the page or floating on water). A path under /books/…. */
   decal?: string;
+  /**
+   * For `proc: "sahne"`: a second backdrop for the same page (the inside of the shop after the family went in): `decal`
+   * is its picture, standing where the page's backdrop stands, `ground` the floor printed in front of it. It starts
+   * faded out (`op: 0`) and the "fadeIn" act brings it in over the page's own backdrop.
+   */
+  ground?: string;
+  /** With `id`: how much the thing shows at the start (0 faded out … 1, the default); "fadeIn"/"fadeOut" change it. */
+  op?: number;
   /** For `proc: "sheet"`: a drawing on paper (matte), not a wet ebru sheet. */
   paper?: boolean;
   /** For `proc: "sheet"`: a see-through picture laid over another sheet (only what is drawn on it shows). */
@@ -249,5 +257,5 @@ export interface BookListing {
    * The cover: drawn in code (`art`), or a picture (`src`, in the book's folder). `model` is a sculpted 3D book
    * (GLB) shown on the home shelf, and `live` says which parts of its cover move (see home3d/livingCover.ts).
    */
-  cover: { art: string; color?: string; motif?: string; src?: string; /** false: the painting in `src` has no title, so the site frames it and writes the title. */ titled?: boolean; model?: string; live?: import('./home3d/livingCover').LiveCover };
+  cover: { art: string; color?: string; motif?: string; src?: string; /** false: the painting in `src` has no title, so the site frames it and writes the title. */ titled?: boolean; model?: string; /** For a sculpted cover whose painting has its title in it: a painting without one (a page's backdrop) to stand behind the figures. */ scene?: string; live?: import('./home3d/livingCover').LiveCover };
 }

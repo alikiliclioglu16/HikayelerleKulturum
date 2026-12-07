@@ -54,7 +54,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
   'koylu-cocuk': { src: '/models/masal/koylu-cocuk.glb', height: 0.34, name: 'Köylü çocuk' },
   'koylu-kadin': { src: '/models/masal/koylu-kadin.glb', height: 0.47, name: 'Köylü kadın' },
   // Mahalle Fırını
-  ali: { src: '/models/firin/ali-amca.glb', height: 0.53, name: 'Ali amca' },
+  ali: { src: '/models/aile/ali-amca.glb', height: 0.53, name: 'Ali amca' },
   adam: { src: '/models/firin/askidan-ekmek-alan-adam.glb', height: 0.54, name: 'Bir amca' },
   // 23 Nisan Şenliği: Elif's teacher and classmates
   ogretmen: { src: '/models/23-nisan/ogretmen.glb', height: 0.5, name: 'Ms. Carter' },
@@ -62,14 +62,14 @@ export const CHARACTERS: Record<string, CharacterDef> = {
   kenji: { src: '/models/23-nisan/kenji.glb', height: 0.38, name: 'Kenji' },
   amara: { src: '/models/23-nisan/amara.glb', height: 0.385, name: 'Amara' },
   liam: { src: '/models/23-nisan/liam.glb', height: 0.4, name: 'Liam' },
-  // Kapadokya'nın Güzel Atları. Until the Meshy models come (public/models/kapadokya/…), the people are played
-  // by similar characters of other books and the horses are drawn in code.
+  // Kapadokya'nın Güzel Atları. The people are played by similar characters of other books; the horses are the
+  // models made for the book (public/models/kapadokya/…). Duman (the village horse) is the mare's model.
   zeynep: { src: '/models/aile/maya.glb', height: 0.395, name: 'Zeynep' },
   mustafa: { src: '/models/masal/hasan-amca.glb', height: 0.567, name: 'Mustafa amca' },
   ayten: { src: '/models/23-nisan/ogretmen.glb', height: 0.535, name: 'Ayten Hanım' },
   'at-sahibi': { src: '/models/masal/koylu-kadin.glb', height: 0.55, name: 'Atın sahibi' },
-  tay: { src: '/models/kapadokya/tay-ayakta.glb', proc: 'tay', height: 0.42, name: 'Tay' },
-  kisrak: { src: '/models/kapadokya/kisrak.glb', proc: 'kisrak', height: 0.6, name: 'Kısrak' },
+  tay: { src: '/models/kapadokya/tay-ayakta.glb', height: 0.42, name: 'Tay' },
+  kisrak: { src: '/models/kapadokya/kisrak.glb', height: 0.6, name: 'Kısrak' },
   // Martı ile Simit: the ferry attendant (stands in until public/models/vapur/vapur-gorevlisi.glb comes)
   // Davulcu Dede: the drummer (stands in until public/models/davulcu/huseyin-dede.glb comes)
   // a neighbour in Davulcu Dede (the market man's model)
@@ -81,7 +81,7 @@ export const CHARACTERS: Record<string, CharacterDef> = {
   degirmenci: { src: '/models/masal/pazarci.glb', height: 0.53, name: 'Değirmenci' },
   komsuKadin: { src: '/models/masal/koylu-kadin.glb', height: 0.47, name: 'Komşu teyze' },
   komsuAdam: { src: '/models/masal/komsu.glb', height: 0.52, name: 'Komşu amca' },
-  duman: { src: '/models/koy/duman.glb', proc: 'duman', height: 0.56, name: 'Duman' },
+  duman: { src: '/models/kapadokya/kisrak.glb', height: 0.56, name: 'Duman' },
   // Türk Marketinde Bir Gün: stand-ins until the Meshy models come (public/models/market/hatice-teyze.glb, musteri.glb)
   hatice: { src: '/models/masal/koylu-kadin.glb', height: 0.47, name: 'Hatice teyze' },
   musteri: { src: '/models/23-nisan/ogretmen.glb', height: 0.5, name: 'Müşteri' },
@@ -112,6 +112,8 @@ export interface RootState {
   lie: number;
   /** Things only (see PropActor): how much it is there (0 gone … 1 shown) and a tilt to the side (degrees). */
   show?: number;
+  /** Things only: how see-through it is (0 faded out … 1 solid), for a backdrop or a door that fades away. */
+  op?: number;
   tilt?: number;
   /** Things and toy characters: lean forward (degrees), squash (1 normal, <1 squashed, >1 stretched), magic glow. */
   lean?: number;

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { PAGE } from './horses';
+import { swapModel } from './swap';
 
 /**
  * Türk Marketinde Bir Gün: the shop counter with its till, a little display stand, labelled packets (lentils,
@@ -234,7 +235,11 @@ function basketFull() {
     it.scale.setScalar(0.9);
     g.add(it);
   });
-  return g;
+  // the basket made for the book in place of the drawn wire one; the shopping stays in it
+  const wireBasket = new THREE.Group();
+  wireBasket.add(b, bottom);
+  const shopping = g.children.slice();
+  return swapModel('/models/market/market-sepeti.glb', wireBasket, { fit: 'w', keep: shopping });
 }
 
 /** Things standing on the page (page widths). */

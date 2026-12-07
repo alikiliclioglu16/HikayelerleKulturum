@@ -518,6 +518,20 @@ const GESTURES: Record<string, (s: State, b: Beat, t: number, dur: number) => Ke
       if (!b.keep) ks.push(pk(t + dur - 0.45, 0.45, { ...ARMS_DOWN, head: [0, 0, 0] }));
       return ks;
     }
+    // holding a door open: the right arm out to the edge of the door, the other at the side
+    if (b.style === 'door') {
+      const ks = [pk(t, 0.35, { upper_arm_R: [-74, 0, 18], forearm_R: [-12, 0, 0], hand_R: [0, 0, 0], head: [0, 0, 0] })];
+      if (!b.keep) ks.push(pk(t + dur - 0.45, 0.45, { ...ARMS_DOWN, head: [0, 0, 0] }));
+      return ks;
+    }
+    // sprinkling (cinnamon over a tray): the right arm out over the table, the wrist shaking the shaker
+    if (b.style === 'sprinkle') {
+      const ks = [pk(t, 0.35, { upper_arm_R: [-84, 0, 8], forearm_R: [-14, 0, 0], upper_arm_L: [-56, 0, -12], forearm_L: [-34, 0, 0], head: [18, 0, 0] })];
+      for (let at = t + 0.4, i = 0; at < t + dur - 0.6; at += 0.17, i++)
+        ks.push(pk(at, 0.17, { hand_R: [i % 2 ? -38 : 22, 0, 0], forearm_R: [i % 2 ? -22 : -8, 0, 0] }, true));
+      if (!b.keep) ks.push(pk(t + dur - 0.45, 0.45, { ...ARMS_DOWN, head: [0, 0, 0] }));
+      return ks;
+    }
     // a phone to the ear: the right hand up beside the head
     if (b.style === 'ear')
       return [pk(t, 0.4, { upper_arm_R: [-28, 0, 62], forearm_R: [-138, 0, 0], hand_R: [0, 0, 0], head: [0, 0, -8] }), ...(b.keep ? [] : [pk(t + dur - 0.45, 0.45, { ...ARMS_DOWN, head: [0, 0, 0] })])];
