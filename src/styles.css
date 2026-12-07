@@ -2244,7 +2244,7 @@ button.t-card:hover .t-stage img {
 }
 .story-card .bs-cover {
   /* the cover gives way first on a short screen, so the title, the summary and "Oku" always fit */
-  width: clamp(92px, calc((100dvh - 440px) * 0.72), min(210px, 52vw));
+  width: clamp(84px, calc((100dvh - 530px) * 0.72), min(210px, 52vw));
   flex: none;
   margin-top: 4px;
 }

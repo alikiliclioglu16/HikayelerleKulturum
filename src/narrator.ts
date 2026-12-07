@@ -210,6 +210,22 @@ export class Narrator {
       if (text.trim()) chunks.push({ text, offset: from });
     }
     let gotBoundary = false;
+    // the device voice may end without ever speaking (no sound device, a stuck speech engine, a browser that
+    // refuses to speak): then the page would race on to the next one. If nothing has started when it ends, or it
+    // fails, the words go on at a reading pace without a voice instead.
+    let spoke = false;
+    let gaveUp = false;
+    let lastWord = fromWord;
+    const giveUp = () => {
+      if (gaveUp || id !== this.session) return;
+      gaveUp = true;
+      this.timers.forEach((t) => clearTimeout(t));
+      this.timers = [];
+      speechSynthesis.cancel();
+      this.playSilent(tokens, h, id, lastWord);
+    };
+    const onWord = h.onWord;
+    h = { ...h, onWord: (wi: number) => { lastWord = wi; onWord(wi); } };
     const fallback = estimateMarks(tokens, this.rate);
     const scheduleEstimate = (chunkOffset: number) => {
       // until the voice reports word boundaries, follow an estimated pace
@@ -230,6 +246,7 @@ export class Narrator {
       u.rate = this.rate;
       u.onstart = () => {
         if (id !== this.session) return;
+        spoke = true;
         if (!gotBoundary) {
           this.timers.forEach((t) => clearTimeout(t));
           this.timers = [];
@@ -248,9 +265,14 @@ export class Narrator {
         const w = words.find((t) => ch >= t.start && ch < t.end) ?? words.find((t) => t.start >= ch);
         if (w?.wi !== undefined) h.onWord(w.wi);
       };
+      u.onerror = (e) => {
+        if (e.error !== 'interrupted' && e.error !== 'canceled') giveUp();
+      };
       if (ci === chunks.length - 1) {
         u.onend = () => {
-          if (id === this.session) h.onEnd();
+          if (id !== this.session || gaveUp) return;
+          if (!spoke) giveUp();
+          else h.onEnd();
         };
       }
       speechSynthesis.speak(u);

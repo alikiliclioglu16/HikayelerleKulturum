@@ -55,7 +55,8 @@ export class Sparkles {
         void main() {
           vColor = color;
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = size * scale / -mv.z;
+          // never bigger than a small glow on screen, even right in front of the camera
+          gl_PointSize = min(size * scale / max(-mv.z, 0.05), scale * 0.08);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `

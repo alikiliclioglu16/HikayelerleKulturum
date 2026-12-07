@@ -91,7 +91,8 @@ export class Cinema {
           p.z += cos(time * 0.17 + s * 1.3) * 0.12;
           vA = (0.35 + 0.65 * (0.5 + 0.5 * sin(time * (0.6 + seed) + s * 3.0))) * smoothstep(0.0, 0.4, p.y) * (1.0 - smoothstep(2.4, 2.9, p.y));
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          gl_PointSize = (0.012 + seed * 0.02) * scale / -mv.z;
+          // never bigger than a small glow on screen, even right in front of the camera
+          gl_PointSize = min((0.012 + seed * 0.02) * scale / max(-mv.z, 0.05), scale * 0.08);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `

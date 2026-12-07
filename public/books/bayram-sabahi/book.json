@@ -3242,13 +3242,15 @@
           "id": "anne",
           "x": -0.44,
           "z": 0.58,
-          "rotY": 90
+          "rotY": 90,
+          "hidden": true
         },
         {
           "id": "baba",
           "x": -0.46,
           "z": 0.74,
-          "rotY": 90
+          "rotY": 90,
+          "hidden": true
         }
       ],
       "spots": {
@@ -3323,7 +3325,7 @@
             "yanlarına"
           ],
           "who": "anne",
-          "do": "walkTo",
+          "do": "enter",
           "to": [
             0.2,
             0,
@@ -3339,7 +3341,7 @@
             "yanlarına"
           ],
           "who": "baba",
-          "do": "walkTo",
+          "do": "enter",
           "to": [
             0.74,
             0,

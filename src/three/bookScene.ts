@@ -305,7 +305,8 @@ function speechBubble(label: string, color: string, h: number, tail = false, rig
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
-  sprite.renderOrder = 4;
+  // after the sparkles and confetti (9), so the words are never covered by them
+  sprite.renderOrder = 10;
   const aspect = c.width / c.height;
   sprite.scale.set(h * aspect, h, 1);
   // the tip of the tail sits on the bubble's place (just over the speaker's head), so it points at the one talking
@@ -517,7 +518,7 @@ export class BookScene {
     this.renderer.toneMappingExposure = 1.04;
     this.renderer.localClippingEnabled = true;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.domElement.className = 'scene-canvas';
     this.renderer.domElement.setAttribute('aria-hidden', 'true');
     container.appendChild(this.renderer.domElement);
@@ -803,7 +804,7 @@ export class BookScene {
       close: this.textOnPage
         ? // both pages seen from low in front, like a stage: the text card on the left and the pop-up on the right stand
           // up facing the reader, so the words read clearly and the characters and the backdrop are seen whole
-          { min: V(-0.98, 0, -0.58), max: V(1.0, 0.88, 0.36), cy: 0.4, el: 25, az: this.shotAz * 0.12, reg: this.regions.wide, lim: 0.99 }
+          { min: V(-0.98, 0, -0.58), max: V(1.0, 0.88, 0.5), cy: 0.4, el: 25, az: this.shotAz * 0.12, reg: this.regions.wide, lim: 0.99 }
         : { min: V(0.02, 0, -0.66), max: V(1.0, 0.86, 0.46), cy: 0.34, el: 21, az: this.shotAz, reg: this.regions.close, lim: 1.02 },
     }[kind];
     const center = cfg.min.clone().add(cfg.max).multiplyScalar(0.5);

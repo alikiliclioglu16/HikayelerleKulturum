@@ -131,7 +131,8 @@ export class Party {
             vColor = color; vAlpha = aux.z;
             vCell = vec2(mod(aux.y, 2.0), floor(aux.y / 2.0));
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
-            gl_PointSize = aux.x * scale / -mv.z;
+            // never bigger than a small glow on screen, even right in front of the camera
+          gl_PointSize = min(aux.x * scale / max(-mv.z, 0.05), scale * 0.08);
             gl_Position = projectionMatrix * mv;
           }`,
         fragmentShader: `

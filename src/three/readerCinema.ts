@@ -92,7 +92,8 @@ function motes(n: number, box: THREE.Box3, size: number, rise: number, color: st
         p.z += cos(time * 0.5 + s * 1.3) * 0.03 * (0.4 + k);
         vA = smoothstep(0.0, 0.18, k) * (1.0 - smoothstep(0.55, 1.0, k)) * (0.5 + 0.5 * sin(time * (0.7 + seed) + s * 3.0));
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        gl_PointSize = size * (0.6 + seed * 0.8) * (1.0 + k * rise * 6.0) * scale / -mv.z;
+        // never bigger than a small glow on screen, even right in front of the camera
+          gl_PointSize = min(size * (0.6 + seed * 0.8) * (1.0 + k * rise * 6.0) * scale / max(-mv.z, 0.05), scale * 0.08);
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
