@@ -207,6 +207,11 @@ button {
   text-decoration: none;
   line-height: 1;
 }
+.logo .brand-logo {
+  width: 46px;
+  height: 46px;
+  flex: none;
+}
 .logo small {
   display: block;
   font-family: var(--font-body);
@@ -1131,11 +1136,11 @@ input[type='checkbox'].switch:checked::after {
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
   white-space: nowrap;
 }
-.home-brand svg {
-  width: 40px;
-  height: 40px;
+.home-brand .brand-logo {
+  width: 48px;
+  height: 48px;
   flex: none;
-  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
 }
 .home-stats {
   display: inline-flex;
@@ -1567,9 +1572,9 @@ input[type='checkbox'].switch:checked::after {
   flex-direction: column;
   gap: 2px;
 }
-.home3d.narrow .home-brand svg {
-  width: 34px;
-  height: 34px;
+.home3d.narrow .home-brand .brand-logo {
+  width: 40px;
+  height: 40px;
 }
 .home3d.narrow .home-stats {
   gap: 10px;

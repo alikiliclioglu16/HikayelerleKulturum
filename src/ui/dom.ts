@@ -66,14 +66,8 @@ export const icon = {
   book: () => svg(S('<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5z"/><path d="M12 6.5v13"/>')),
 };
 
-export const tulipLogo = () =>
-  svg(`<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-  <path d="M32 58V34" stroke="#3E8E4E" stroke-width="4" stroke-linecap="round"/>
-  <path d="M32 46c-6-1-12-6-14-12 7 0 12 4 14 12z" fill="#3E8E4E"/>
-  <path d="M32 42c6-1 11-5 13-10-7 0-11 3-13 10z" fill="#3E8E4E"/>
-  <path d="M20 12c-1 10 3 20 12 22 9-2 13-12 12-22l-6 5-6-9-6 9z" fill="#D2372C"/>
-  <path d="M32 8l-6 9c2 7 4 12 6 17 2-5 4-10 6-17z" fill="#E85A4C"/>
-</svg>`);
+/** The project's logo (a tulip rising from an open book). */
+export const tulipLogo = () => h('img', { class: 'brand-logo', src: '/logo/logo-256.webp', alt: '', width: 40, height: 40, decoding: 'async' });
 
 export function chip(text: string, kind = '') {
   return h('span', { class: `chip ${kind}` }, text);
