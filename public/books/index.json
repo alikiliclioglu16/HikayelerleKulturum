@@ -583,6 +583,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/ebru.glb",
+        "scene": "art/p1-arka.webp",
         "live": {
           "regions": [
             {
@@ -708,6 +709,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/mahalle-firini.glb",
+        "scene": "art/p1-arka.webp",
         "live": {
           "regions": [
             {
@@ -870,6 +872,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/kapadokya.glb",
+        "scene": "art/p1-arka.webp",
         "live": {
           "regions": [
             {
@@ -1004,6 +1007,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/marti-simit.glb",
+        "scene": "art/p1-arka.webp",
         "live": {
           "regions": [
             {
@@ -1133,6 +1137,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/davulcu-dede.glb",
+        "scene": "art/p5-arka.webp",
         "live": {
           "regions": [
             {
@@ -1279,6 +1284,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/karagoz-hacivat.glb",
+        "scene": "art/perde-arka.webp",
         "live": {
           "regions": [
             {
@@ -1434,6 +1440,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/mangala.glb",
+        "scene": "art/kapak-arka.webp",
         "live": {
           "regions": [
             {
@@ -1561,6 +1568,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/koyde-imece.glb",
+        "scene": "art/koy-arka.webp",
         "live": {
           "regions": [
             {
@@ -1706,6 +1714,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/yolcu-misafir.glb",
+        "scene": "art/oda-arka.webp",
         "live": {
           "regions": [
             {
@@ -1855,6 +1864,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/dogu-ekspresi.glb",
+        "scene": "art/sarikamis-arka.webp",
         "live": {
           "regions": [
             {
@@ -1993,6 +2003,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/turk-marketi.glb",
+        "scene": "art/market-arka.webp",
         "live": {
           "regions": [
             {

@@ -33,6 +33,8 @@ export interface Beat {
   swap?: string;
   /** useTool: stays where it ended (the paper held up) instead of going back. */
   keep?: boolean;
+  /** useTool "ear": hangs up at the end: the phone comes down in front, a tap on it, and it is put away. */
+  hangUp?: boolean;
   /** A story sound instead of the act's own (see sfx.ts → SCENE_SOUNDS), or null for none. */
   sound?: string | null;
   /** Something amazing happens: the character (or, for a magic thing, a child looking at it) says "vaay!". */

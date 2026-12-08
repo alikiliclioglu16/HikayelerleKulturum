@@ -65,7 +65,8 @@ export const CHARACTERS: Record<string, CharacterDef> = {
   // Kapadokya'nın Güzel Atları. The people are played by similar characters of other books; the horses are the
   // models made for the book (public/models/kapadokya/…). Duman (the village horse) is the mare's model.
   zeynep: { src: '/models/aile/maya.glb', height: 0.395, name: 'Zeynep' },
-  mustafa: { src: '/models/masal/hasan-amca.glb', height: 0.567, name: 'Mustafa amca' },
+  // a rigged man, so he can hold the phone to his ear with his hand
+  mustafa: { src: '/models/aile/ali-amca.glb', height: 0.567, name: 'Mustafa amca' },
   ayten: { src: '/models/23-nisan/ogretmen.glb', height: 0.535, name: 'Ayten Hanım' },
   'at-sahibi': { src: '/models/masal/koylu-kadin.glb', height: 0.55, name: 'Atın sahibi' },
   tay: { src: '/models/kapadokya/tay-ayakta.glb', height: 0.42, name: 'Tay' },
@@ -83,7 +84,8 @@ export const CHARACTERS: Record<string, CharacterDef> = {
   komsuAdam: { src: '/models/masal/komsu.glb', height: 0.52, name: 'Komşu amca' },
   duman: { src: '/models/kapadokya/kisrak.glb', height: 0.56, name: 'Duman' },
   // Türk Marketinde Bir Gün: stand-ins until the Meshy models come (public/models/market/hatice-teyze.glb, musteri.glb)
-  hatice: { src: '/models/masal/koylu-kadin.glb', height: 0.47, name: 'Hatice teyze' },
+  // a rigged woman: she talks with her hands and waves goodbye
+  hatice: { src: '/models/aile/ayse.glb', height: 0.48, name: 'Hatice teyze' },
   musteri: { src: '/models/23-nisan/ogretmen.glb', height: 0.5, name: 'Müşteri' },
   // Doğu Ekspresi ile Kars'a: stand-ins until the Meshy models come (public/models/tren/kerem.glb, kerem-anne.glb)
   kerem: { src: '/models/23-nisan/kenji.glb', height: 0.37, name: 'Kerem' },
@@ -92,7 +94,8 @@ export const CHARACTERS: Record<string, CharacterDef> = {
   keremBabaanne: { src: '/models/masal/koylu-kadin.glb', height: 0.46, name: 'Kerem’in babaannesi' },
   // Kapıdaki Yolcu: stand-ins until the Meshy models come (public/models/misafir/yolcu.glb, melek.glb)
   yolcu: { src: '/models/masal/komsu.glb', height: 0.52, name: 'Yolcu' },
-  melek: { src: '/models/23-nisan/amara.glb', height: 0.38, name: 'Melek' },
+  // a rigged girl: she holds the phone to her ear with her hand
+  melek: { src: '/models/aile/maya.glb', height: 0.38, name: 'Melek' },
   // Mangala Turnuvası: stand-ins until the Meshy models come (public/models/mangala/hande.glb, hakem.glb)
   // a girl who moves her arms (she plays the stones with her hands)
   hande: { src: '/models/aile/maya.glb', height: 0.39, name: 'Hande' },

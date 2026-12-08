@@ -424,6 +424,7 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
   /* ---------- layout & DOM sync ---------- */
   let compact = false;
   let cardW = 220;
+  let shelfRest = [0, 0];
 
   function layout() {
     const W = shell.clientWidth;
@@ -436,6 +437,18 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
     const bottom = compact ? 30 : 56;
     scene.layout(top, bottom);
     cardW = Math.round(Math.max(90, Math.min(270, scene.ppu * 1.2)));
+    // the page arrows stay put: placed once from the resting camera (right after layout), so the slow camera
+    // drift never carries them away from under the reader's finger
+    const [bt, bb] = scene.bookBand();
+    const arrowTop = Math.round(Math.min(H - 70, Math.max(top + 8, (bt + bb) / 2 - 28)));
+    carPrev.style.top = `${arrowTop}px`;
+    carNext.style.top = `${arrowTop}px`;
+    // the page dots sit under the sideboard, in the band kept free at the bottom
+    dots.style.top = `${Math.min(H - 16, Math.max(bb + 24, H - (compact ? 22 : 34)))}px`;
+    shelfRest = scene.shelfBand();
+    const sMid = (shelfRest[0] + shelfRest[1]) / 2;
+    shelfPrev.style.top = `${sMid - 22}px`;
+    shelfNext.style.top = `${sMid - 22}px`;
     renderDots();
     syncDom();
   }
@@ -443,8 +456,6 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
   function syncDom() {
     const W = shell.clientWidth;
     const firstOnPage = scene.page * scene.perPage;
-    let bookTop = 0;
-    let bookBottom = 0;
     cards.forEach(({ card }, i) => {
       const a = scene.bookAnchor(i);
       const top = scene.bookTop(i);
@@ -455,18 +466,8 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
       card.style.transform = `translate(${Math.round(a.x - w / 2)}px, ${Math.round(top.y)}px)`;
       card.setAttribute('aria-hidden', String(!onPage));
       card.tabIndex = onPage ? 0 : -1;
-      bookTop = top.y;
-      bookBottom = a.y;
     });
-    const mid = (bookTop + bookBottom) / 2;
-    carPrev.style.top = `${mid - 28}px`;
-    carNext.style.top = `${mid - 28}px`;
-    // the page dots sit under the sideboard, in the band kept free at the bottom
-    dots.style.top = `${Math.max(bookBottom + 24, shell.clientHeight - (compact ? 22 : 34))}px`;
-    const [sTop, sBottom] = scene.shelfBand();
-    const sMid = (sTop + sBottom) / 2;
-    shelfPrev.style.top = `${sMid - 22}px`;
-    shelfNext.style.top = `${sMid - 22}px`;
+    const [, sBottom] = shelfRest;
     shelfPrev.hidden = scene.offset >= scene.maxOff - 0.01;
     shelfNext.hidden = scene.offset <= -scene.maxOff + 0.01;
     hint.style.top = `${sBottom + 18}px`;

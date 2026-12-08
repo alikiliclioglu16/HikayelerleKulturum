@@ -1473,8 +1473,8 @@
           "id": "b_elif",
           "label": "İmece?",
           "color": "#7B4BB7",
-          "x": -0.2,
-          "z": 0.72,
+          "x": -0.08,
+          "z": 0.75,
           "y": 0.465,
           "h": 0.085,
           "hidden": true,
@@ -1545,11 +1545,11 @@
           "who": "can",
           "do": "walkTo",
           "to": [
-            0.25,
+            0.14,
             0,
-            0.049
+            -0.049
           ],
-          "face": 128,
+          "face": 120,
           "look": "osman",
           "wait": 0.3
         },
@@ -1560,11 +1560,11 @@
           "who": "elif",
           "do": "walkTo",
           "to": [
-            0.16,
+            0.28,
             0,
-            0.0
+            0.037
           ],
-          "face": 131,
+          "face": 135,
           "look": "osman",
           "wait": 0.5
         },
@@ -1662,6 +1662,15 @@
           ],
           "who": "b_elif",
           "do": "appear"
+        },
+        {
+          "cue": [
+            "can"
+          ],
+          "who": "can",
+          "do": "lookAt",
+          "target": "dede",
+          "len": 2.0
         },
         {
           "cue": [

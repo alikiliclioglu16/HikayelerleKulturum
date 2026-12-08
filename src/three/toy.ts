@@ -289,9 +289,13 @@ export class ToyPerformer {
         const tz = r.tz ?? 0;
         const up = THREE.MathUtils.clamp(-91 * ty - 73 * tz, -80, 40);
         const fore = THREE.MathUtils.clamp(-46 * ty + 227 * tz, -10, 72);
+        // a narrow thing held round its body (a lantern): the arms come in so both hands close on it
+        const inward = (this.held?.obj.userData.armsIn as number | undefined) ?? 0;
+        const twist = (this.held?.obj.userData.armsTwist as number | undefined) ?? 0;
         for (const b of ['upper_arm_L', 'upper_arm_R', 'forearm_L', 'forearm_R']) {
           const from = pose[b] ?? [0, 0, 0];
-          const c = CARRY[b];
+          const c0 = CARRY[b];
+          const c: [number, number, number] = b.startsWith('upper') ? [c0[0], c0[1], c0[2] + Math.sign(c0[2]) * inward] : [c0[0], c0[1] + (b.endsWith('_L') ? -1 : 1) * twist, c0[2]];
           const to: [number, number, number] = [c[0] + (b.startsWith('upper') ? up : fore), c[1], c[2]];
           pose[b] = [from[0] + (to[0] - from[0]) * this.carry, from[1] + (to[1] - from[1]) * this.carry, from[2] + (to[2] - from[2]) * this.carry];
         }
@@ -532,9 +536,34 @@ const GESTURES: Record<string, (s: State, b: Beat, t: number, dur: number) => Ke
       if (!b.keep) ks.push(pk(t + dur - 0.45, 0.45, { ...ARMS_DOWN, head: [0, 0, 0] }));
       return ks;
     }
-    // a phone to the ear: the right hand up beside the head
+    // stirring a pot: the right hand, in front of the middle of the body, goes round and round over the pot with the
+    // ladle (look at the pot so the body faces it); the left hand rests
+    if (b.style === 'stir') {
+      const ks = [pk(t, 0.35, { upper_arm_R: [-84, 0, -2], forearm_R: [-16, 0, 0], hand_R: [0, 0, 0], upper_arm_L: [-24, 0, -18], forearm_L: [-44, 0, 0], head: [20, 0, 0] })];
+      const ring: Pose[] = [
+        { upper_arm_R: [-90, 0, -4], forearm_R: [-10, 0, 0] },
+        { upper_arm_R: [-84, 0, -9], forearm_R: [-20, 0, 0] },
+        { upper_arm_R: [-78, 0, -4], forearm_R: [-18, 0, 0] },
+        { upper_arm_R: [-84, 0, 2], forearm_R: [-8, 0, 0] },
+      ];
+      for (let at = t + 0.4, i = 0; at < t + dur - 0.6; at += 0.22, i++) ks.push(pk(at, 0.22, ring[i % 4], true));
+      if (!b.keep) ks.push(pk(t + dur - 0.45, 0.45, { ...ARMS_DOWN, head: [0, 0, 0] }));
+      return ks;
+    }
+    // a phone to the ear: the right hand up beside the head; hanging up, it comes down in front, the thumb taps
+    // the screen and the arm goes down
+    if (b.style === 'ear' && b.hangUp) {
+      const len = dur - 1.75;
+      return [
+        pk(t, 0.4, { upper_arm_R: [-100, 0, 50], forearm_R: [-110, 20, 0], hand_R: [0, 0, 0], head: [0, 0, -8] }),
+        pk(t + 0.4 + len, 0.4, { upper_arm_R: [-30, 0, 18], forearm_R: [-84, 0, 0], hand_R: [-10, 0, 0], head: [18, 0, 0] }),
+        pk(t + 0.4 + len + 0.45, 0.15, { hand_R: [-24, 0, 0] }, true),
+        pk(t + 0.4 + len + 0.6, 0.15, { hand_R: [-10, 0, 0] }, true),
+        pk(t + dur - 0.45, 0.45, { ...ARMS_DOWN, head: [0, 0, 0] }),
+      ];
+    }
     if (b.style === 'ear')
-      return [pk(t, 0.4, { upper_arm_R: [-28, 0, 62], forearm_R: [-138, 0, 0], hand_R: [0, 0, 0], head: [0, 0, -8] }), ...(b.keep ? [] : [pk(t + dur - 0.45, 0.45, { ...ARMS_DOWN, head: [0, 0, 0] })])];
+      return [pk(t, 0.4, { upper_arm_R: [-100, 0, 50], forearm_R: [-110, 20, 0], hand_R: [0, 0, 0], head: [0, 0, -8] }), ...(b.keep ? [] : [pk(t + dur - 0.45, 0.45, { ...ARMS_DOWN, head: [0, 0, 0] })])];
     const ks = [pk(t, 0.35, { upper_arm_L: [-55, 0, -12], upper_arm_R: [-62, 0, 12], forearm_L: [-30, 0, 0], forearm_R: [-34, 0, 0], head: [14, 0, 0] })];
     // tapping with nothing in the hands (moving stones, closing a lid): the hands go out and come back in turn
     // kneading dough: leaning over the trough, the two hands push down into it in turn
@@ -1007,6 +1036,13 @@ export const TOY_ACTS: Record<string, ToyAct> = {
       keys[0] = key(t, 0.4, { root: { ...at, lean: 0, tp: 0, tr: 0 }, look: b.look ?? 'reader' });
     }
     if (b.swap) keys.push(key(t0 + len * 0.5, 0.05, { hold: b.swap }));
+    if (style === 'ear' && b.hangUp) {
+      // the call is over: the phone comes down in front of the chest, a look and a tap on it, and it goes away
+      keys.push(key(t0 + len, 0.4, { root: { tx: 0.06, ty: -0.08, tz: 0.06, tp: 50, tr: 0, lean: 6 }, look: 'down' }));
+      keys.push(key(t0 + len + 0.9, 0.05, { hold: null }));
+      keys.push(key(t0 + len + 0.95, 0.4, { root: { tx: 0, ty: 0, tz: 0, tp: 0, tr: 0, lean: 0 }, look: b.look ?? null }));
+      return { keys, dur: len + 1.75 };
+    }
     const end = t0 + len;
     if (!b.keep) keys.push(key(end, 0.45, { root: { tx: 0, ty: 0, tz: 0, tp: 0, tr: 0, lean: 0 }, look: b.look ?? null }));
     return { keys, dur: end - t + (b.keep ? 0 : 0.45) };

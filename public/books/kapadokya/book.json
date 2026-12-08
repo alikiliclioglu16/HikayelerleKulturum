@@ -1987,7 +1987,8 @@
           "look": "reader",
           "len": 3.2,
           "sound": "telefon",
-          "focus": true
+          "focus": true,
+          "hangUp": true
         },
         {
           "cue": [
@@ -2479,7 +2480,7 @@
           ],
           "who": "ayten",
           "do": "turn",
-          "face": 150,
+          "face": -15,
           "look": "can",
           "focus": true
         },
@@ -2489,7 +2490,7 @@
           ],
           "who": "ayten",
           "do": "talk",
-          "look": "elif",
+          "look": "can",
           "len": 3.4,
           "wait": 0.4
         },
@@ -2758,7 +2759,8 @@
           "look": "reader",
           "len": 2.4,
           "sound": "telefon",
-          "focus": true
+          "focus": true,
+          "hangUp": true
         },
         {
           "cue": [
@@ -2957,6 +2959,26 @@
         },
         {
           "cue": [
+            "konuşurken"
+          ],
+          "who": "can",
+          "do": "turn",
+          "face": 170,
+          "look": "ayten",
+          "wait": 0.4
+        },
+        {
+          "cue": [
+            "konuşurken"
+          ],
+          "who": "can",
+          "do": "lookAt",
+          "target": "ayten",
+          "len": 2.6,
+          "wait": 0.9
+        },
+        {
+          "cue": [
             "izledi"
           ],
           "who": "tay",
@@ -2978,8 +3000,8 @@
           ],
           "who": "can",
           "do": "lookAt",
-          "target": "tay",
-          "len": 1.6,
+          "target": "ayten",
+          "len": 2.2,
           "wait": 0.3
         }
       ],

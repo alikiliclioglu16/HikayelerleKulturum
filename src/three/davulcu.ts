@@ -281,7 +281,8 @@ export const DAVULCU_HELD: Record<string, () => THREE.Object3D> = {
   // the little drum Hüseyin dede gave Can, played held in front of him
   kucukDavulEl: () => held(drumPlayed(0.15, 0.17), { word: 'davul', atHeight: 0.36, ahead: 0.2 }),
   fener: () => held(fener(), { word: 'fener', hand: 'R' }, PAGE * 1.3),
-  fenerIkiEl: () => held(fener(), { word: 'fener', atHeight: 0.36, ahead: 0.2 }, PAGE * 1.3),
+  // both hands round the lantern's body, at the height where the carrying hands are
+  fenerIkiEl: () => held(fener(), { word: 'fener', atHeight: 0.47, ahead: 0.21, armsIn: 7, armsTwist: 14 }, PAGE * 1.35),
   corbaKasesi: () => held(soup(), { word: 'çorba', atHeight: 0.42, ahead: 0.22 }, PAGE * 1.4),
   pide: () => held(pideM(), { word: 'pide', atHeight: 0.42, ahead: 0.22 }, PAGE * 1.3),
   gullacTepsisi: () => held(gullacM(), { word: 'güllaç', atHeight: 0.42, ahead: 0.24 }),

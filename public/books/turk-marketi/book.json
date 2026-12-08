@@ -788,9 +788,9 @@
         },
         {
           "id": "can",
-          "x": -0.1,
-          "z": 0.74,
-          "rotY": 160,
+          "x": -0.34,
+          "z": 0.84,
+          "rotY": 150,
           "look": "liste"
         },
         {
@@ -835,13 +835,27 @@
           "who": "anne",
           "do": "walkTo",
           "to": [
-            0.18,
+            -0.07,
             0,
-            0.146
+            0.39
           ],
-          "face": 42,
-          "look": "elif",
-          "focus": true
+          "face": 10,
+          "focus": true,
+          "look": "elif"
+        },
+        {
+          "cue": [
+            "anneleri"
+          ],
+          "who": "anne",
+          "do": "walkTo",
+          "to": [
+            0.24,
+            0,
+            0.439
+          ],
+          "face": 115,
+          "look": "elif"
         },
         {
           "cue": [
@@ -857,6 +871,15 @@
           ],
           "who": "liste",
           "do": "vanish"
+        },
+        {
+          "cue": [
+            "uzattı"
+          ],
+          "who": "elif",
+          "do": "turn",
+          "face": -70,
+          "look": "anne"
         },
         {
           "cue": [
@@ -1224,6 +1247,16 @@
           "cue": [
             "ingilizce"
           ],
+          "who": "musteri",
+          "do": "lookAt",
+          "target": "hatice",
+          "len": 2.0,
+          "wait": 0.2
+        },
+        {
+          "cue": [
+            "ingilizce"
+          ],
           "who": "baba",
           "do": "lookAt",
           "target": "hatice",
@@ -1235,8 +1268,19 @@
             "selamladı"
           ],
           "who": "musteri",
-          "do": "nod",
-          "look": "hatice"
+          "do": "talk",
+          "look": "hatice",
+          "len": 2.2
+        },
+        {
+          "cue": [
+            "selamladı"
+          ],
+          "who": "hatice",
+          "do": "talk",
+          "look": "musteri",
+          "len": 1.6,
+          "wait": 1.6
         },
         {
           "cue": [
@@ -1671,6 +1715,43 @@
           "target": "right",
           "look": "elif",
           "len": 1.4
+        },
+        {
+          "cue": [
+            "listeye"
+          ],
+          "who": "elif",
+          "do": "give",
+          "look": "can"
+        },
+        {
+          "cue": [
+            "listeye"
+          ],
+          "who": "can",
+          "do": "receive",
+          "target": "listeEl",
+          "look": "elif",
+          "wait": 0.4,
+          "focus": true
+        },
+        {
+          "cue": [
+            "baktı"
+          ],
+          "who": "can",
+          "do": "turn",
+          "face": 15,
+          "look": "down"
+        },
+        {
+          "cue": [
+            "baktı"
+          ],
+          "who": "can",
+          "do": "lookAt",
+          "target": "down",
+          "len": 2.4
         }
       ]
     },
@@ -1796,8 +1877,8 @@
         },
         {
           "id": "baba",
-          "x": 0.3,
-          "z": 0.44,
+          "x": 0.46,
+          "z": 0.48,
           "rotY": -100,
           "look": "buyuk",
           "hold": "sepetMarket"
@@ -1856,7 +1937,7 @@
             "miktarın"
           ],
           "who": "baba",
-          "do": "put",
+          "do": "give",
           "look": "kucuk"
         },
         {
@@ -2405,7 +2486,7 @@
           "x": 0.3,
           "z": 0.5,
           "rotY": -140,
-          "look": "elif"
+          "look": "hatice"
         },
         {
           "id": "musteri",
@@ -2475,19 +2556,38 @@
         },
         {
           "cue": [
-            "can"
+            "uzattı"
           ],
           "who": "can",
-          "do": "give",
+          "do": "offer",
           "look": "hatice",
+          "len": 1.2,
           "focus": true
         },
         {
           "cue": [
             "uzattı"
           ],
+          "who": "can",
+          "do": "give",
+          "look": "hatice"
+        },
+        {
+          "cue": [
+            "uzattı"
+          ],
           "who": "fis",
-          "do": "appear"
+          "do": "appear",
+          "wait": 1.4
+        },
+        {
+          "cue": [
+            "hatice"
+          ],
+          "who": "hatice",
+          "do": "lookAt",
+          "target": "fis",
+          "len": 1.0
         },
         {
           "cue": [
@@ -2505,7 +2605,7 @@
           ],
           "who": "baba",
           "do": "nod",
-          "look": "elif",
+          "look": "hatice",
           "focus": true
         },
         {
@@ -2670,7 +2770,7 @@
           "x": 0.3,
           "z": 0.5,
           "rotY": -140,
-          "look": "elif"
+          "look": "hatice"
         }
       ],
       "beats": [
@@ -2863,6 +2963,24 @@
           "do": "wave",
           "look": "hatice",
           "wait": 0.3
+        },
+        {
+          "cue": [
+            "çocuklar"
+          ],
+          "who": "baba",
+          "do": "wave",
+          "look": "hatice",
+          "wait": 0.15
+        },
+        {
+          "cue": [
+            "çocuklar"
+          ],
+          "who": "hatice",
+          "do": "wave",
+          "look": "can",
+          "wait": 0.4
         },
         {
           "cue": [

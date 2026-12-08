@@ -133,6 +133,22 @@ function picnic() {
   g.add(bottle, cap);
   return g;
 }
+/** The picnic cleared away: the plates stacked, an apple and the bottle on top (carried in both hands). */
+function clearedPicnic() {
+  const g = new THREE.Group();
+  for (let i = 0; i < 3; i++) {
+    const p = cyl(0.11, 0.09, 0.015, mat('#FFFFFF', 0.4), 24);
+    p.position.y = 0.008 + i * 0.017;
+    g.add(p);
+  }
+  const a = ball(0.035, mat('#C62828', 0.4));
+  a.position.set(-0.03, 0.085, 0.01);
+  const bottle = cyl(0.03, 0.03, 0.16, new THREE.MeshStandardMaterial({ color: '#BFE3F5', transparent: true, opacity: 0.6, roughness: 0.1 }), 14);
+  bottle.rotation.z = Math.PI / 2;
+  bottle.position.set(0.02, 0.085, -0.05);
+  g.add(a, bottle);
+  return g;
+}
 /** A lunch box with a clear lid and half a sandwich inside. */
 function lunchBox() {
   const g = new THREE.Group();
@@ -439,4 +455,7 @@ export const TREN_HELD: Record<string, () => THREE.Object3D> = {
   salep: () => held(salepCup(), { word: 'salep', atHeight: 0.34, ahead: 0.16 }, PAGE * 1.4),
   salepTepsisiEl: () => held(salepTray(), { word: 'salep', atHeight: 0.42, ahead: 0.24 }),
   sandvic: () => held(lunchBox(), { word: 'saklama kabı', atHeight: 0.32, ahead: 0.16 }, PAGE * 1.1),
+  // carried by the grown-ups, so at their chest
+  tabaklarEl: () => held(clearedPicnic(), { word: 'tabak', atHeight: 0.5, ahead: 0.22 }),
+  sandvicBuyuk: () => held(lunchBox(), { word: 'saklama kabı', atHeight: 0.5, ahead: 0.2 }, PAGE * 1.1),
 };

@@ -2274,18 +2274,166 @@
         },
         {
           "cue": [
-            "topladı"
+            "masayı"
+          ],
+          "who": "anne",
+          "do": "useTool",
+          "style": "tap",
+          "look": "piknik",
+          "len": 1.0,
+          "to": [
+            0,
+            0,
+            0.2
+          ],
+          "focus": true
+        },
+        {
+          "cue": [
+            "masayı"
+          ],
+          "who": "elif",
+          "do": "useTool",
+          "style": "tap",
+          "look": "piknik",
+          "len": 1.2,
+          "wait": 0.2
+        },
+        {
+          "cue": [
+            "masayı"
+          ],
+          "who": "can",
+          "do": "useTool",
+          "style": "tap",
+          "look": "piknik",
+          "len": 1.2,
+          "wait": 0.4
+        },
+        {
+          "cue": [
+            "masayı"
+          ],
+          "who": "kerem",
+          "do": "useTool",
+          "style": "tap",
+          "look": "pecete2",
+          "len": 0.9,
+          "wait": 0.1
+        },
+        {
+          "cue": [
+            "masayı"
           ],
           "who": "pecete2",
-          "do": "vanish"
+          "do": "vanish",
+          "wait": 0.9
+        },
+        {
+          "cue": [
+            "masayı"
+          ],
+          "who": "baba",
+          "do": "useTool",
+          "style": "tap",
+          "look": "kap",
+          "len": 0.9,
+          "to": [
+            0,
+            0,
+            0.2
+          ],
+          "wait": 0.3
+        },
+        {
+          "cue": [
+            "masayı"
+          ],
+          "who": "piknik",
+          "do": "vanish",
+          "wait": 1.3
+        },
+        {
+          "cue": [
+            "masayı"
+          ],
+          "who": "anne",
+          "do": "receive",
+          "target": "tabaklarEl",
+          "look": "piknik"
+        },
+        {
+          "cue": [
+            "masayı"
+          ],
+          "who": "kap",
+          "do": "vanish",
+          "wait": 1.4
+        },
+        {
+          "cue": [
+            "masayı"
+          ],
+          "who": "baba",
+          "do": "receive",
+          "target": "sandvicBuyuk",
+          "look": "kap"
         },
         {
           "cue": [
             "topladı"
           ],
-          "who": "kerem",
+          "who": "anne",
+          "do": "walkTo",
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "face": 150,
+          "look": "can",
+          "wait": 0.6
+        },
+        {
+          "cue": [
+            "topladı"
+          ],
+          "who": "baba",
+          "do": "walkTo",
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "face": -150,
+          "look": "kerem",
+          "wait": 0.8
+        },
+        {
+          "cue": [
+            "temiz"
+          ],
+          "who": "keremAnne",
           "do": "nod",
           "look": "elif"
+        },
+        {
+          "cue": [
+            "temiz"
+          ],
+          "who": "elif",
+          "do": "nod",
+          "look": "can",
+          "wait": 0.3
+        },
+        {
+          "cue": [
+            "temiz"
+          ],
+          "who": "kerem",
+          "do": "hop",
+          "look": "can",
+          "wait": 0.5
         }
       ]
     },

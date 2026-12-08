@@ -464,10 +464,13 @@ export class HomeScene {
           const box = cover.bounds;
           const size = box.getSize(new THREE.Vector3());
           const sc = BOOK_H / size.y;
+          // a deep diorama is pressed to the depth of the others (a third of its height, as deep as the first books), so it stands on the
+          // shelf as one book and not as a front frame with a second one far behind it
+          const zf = Math.min(1, (size.y * 0.33) / size.z);
           const r = cover.root;
-          r.scale.setScalar(sc);
+          r.scale.set(sc, sc, sc * zf);
           // centred like the flat book; the back cover where the flat book's back was, the relief stands out in front
-          r.position.set(-((box.min.x + box.max.x) / 2) * sc, -((box.min.y + box.max.y) / 2) * sc, -BOOK_D / 2 - box.min.z * sc);
+          r.position.set(-((box.min.x + box.max.x) / 2) * sc, -((box.min.y + box.max.y) / 2) * sc, -BOOK_D / 2 - box.min.z * sc * zf);
           const book = this.books[i];
           // the sculpted covers are open windows (a diorama: the figures stand free inside the tile frame); the
           // painted cover with its title is the scene behind them, at the back of the book
@@ -489,7 +492,7 @@ export class HomeScene {
             );
             card.renderOrder = 2;
             const top = (size.y * sc) / 2 - size.y * sc * 0.075;
-            card.position.set(0, top - h / 2, -BOOK_D / 2 + (box.max.z - box.min.z) * sc + 0.012);
+            card.position.set(0, top - h / 2, -BOOK_D / 2 + (box.max.z - box.min.z) * sc * zf + 0.012);
             card.userData.baseY = card.position.y;
             book.mesh.add(card);
             book.title = card;

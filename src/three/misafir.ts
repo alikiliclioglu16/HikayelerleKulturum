@@ -415,6 +415,7 @@ function stove() {
 
 export const MISAFIR_PROPS: Record<string, () => THREE.Object3D> = {
   ocak: () => onPage(swapModel('/models/misafir/ocak-tencereli.glb', stove(), { fit: 'h' })),
+  tencereCorba: () => onPage(soupPot()),
   yagmurKapi: () => rain(0.3, 0.56),
   yagmurPencere: () => rain(0.2, 0.36),
   yagmurSokak: () => rain(1.0, 0.85),
@@ -437,6 +438,46 @@ export const MISAFIR_PROPS: Record<string, () => THREE.Object3D> = {
 function held(o: THREE.Object3D, data: Record<string, unknown>, s = PAGE) {
   const g = onPage(o, s);
   Object.assign(g.userData, data);
+  return g;
+}
+
+/** An open pot of lentil soup for the stove (the father stirs it): the pot, its two handles and the soup inside. */
+function soupPot() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.15, 24, 1, true), mat('#B8452E', 0.45, 0.2));
+  (body.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+  body.position.y = 0.075;
+  const bottom = cyl(0.12, 0.12, 0.012, mat('#8E3422', 0.5, 0.2), 24);
+  bottom.position.y = 0.006;
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.008, 6, 28), mat('#D9D9D9', 0.3, 0.7));
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = 0.15;
+  const soup = cyl(0.125, 0.125, 0.01, mat('#E0882F', 0.55), 24);
+  soup.position.y = 0.12;
+  g.add(body, bottom, rim, soup);
+  for (const sx of [-1, 1]) {
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.009, 6, 12, Math.PI), mat('#2B2B2B', 0.5));
+    handle.position.set(sx * 0.145, 0.125, 0);
+    handle.rotation.z = sx > 0 ? -Math.PI / 2 : Math.PI / 2;
+    g.add(handle);
+  }
+  return g;
+}
+/** A soup ladle held in the right hand: the handle goes down from the hand, the bowl at its end in the pot. */
+function ladle() {
+  const g = new THREE.Group();
+  const steel = mat('#C9CED6', 0.3, 0.75);
+  const len = 0.26;
+  const handle = cyl(0.009, 0.009, len, steel, 8);
+  handle.position.y = -len / 2 + 0.03;
+  const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), steel);
+  (bowl.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+  bowl.position.y = -len + 0.03 + 0.04;
+  // tipped forwards a little, as a hand holds a ladle over a pot
+  const tip = new THREE.Group();
+  tip.rotation.x = 0.35;
+  tip.add(handle, bowl);
+  g.add(tip);
   return g;
 }
 
@@ -463,4 +504,5 @@ export const MISAFIR_HELD: Record<string, () => THREE.Object3D> = {
   kurabiyeKutusuEl: () => held(cookieTin(), { word: 'kurabiye', atHeight: 0.36, ahead: 0.2 }),
   kapiKartiEl: () => held(doorCard(), { word: 'kart', atHeight: 0.3, ahead: 0.14 }, PAGE * 0.8),
   paltoEl: () => held(coatFolded(), { word: 'palto', atHeight: 0.4, ahead: 0.2 }),
+  kepceEl: () => held(ladle(), { word: 'kepçe', hand: 'R' }),
 };

@@ -2204,15 +2204,26 @@
           "z": 0.74,
           "h": 0.28,
           "rotY": 180
+        },
+        {
+          "proc": "tencereCorba",
+          "id": "tencere",
+          "word": "tencere",
+          "x": 0.29,
+          "z": 0.165,
+          "y": 0.29,
+          "h": 0.05,
+          "steam": true
         }
       ],
       "cast": [
         {
           "id": "baba",
-          "x": 0.36,
-          "z": 0.25,
+          "x": 0.18,
+          "z": 0.335,
           "rotY": 180,
-          "look": "down"
+          "look": "ocakOnu",
+          "hold": "kepceEl"
         },
         {
           "id": "melek",
@@ -2262,13 +2273,13 @@
           ],
           "who": "baba",
           "do": "useTool",
-          "style": "tap",
-          "look": "down",
+          "style": "stir",
+          "look": "ocakOnu",
           "len": 7.0,
           "to": [
-            0.0,
-            0.05,
-            0.28
+            0,
+            0,
+            0
           ],
           "focus": true
         },
@@ -2349,6 +2360,14 @@
             "getirdi"
           ],
           "who": "baba",
+          "do": "put",
+          "look": "tencere"
+        },
+        {
+          "cue": [
+            "getirdi"
+          ],
+          "who": "baba",
           "do": "receive",
           "target": "corbaKasesi",
           "look": "down"
@@ -2360,9 +2379,9 @@
           "who": "baba",
           "do": "walkTo",
           "to": [
-            -0.24,
+            -0.06,
             0,
-            0.207
+            0.103
           ],
           "face": 160,
           "look": "corba",
@@ -2532,9 +2551,9 @@
           "who": "baba",
           "do": "walkTo",
           "to": [
-            -0.26,
+            -0.08,
             0,
-            0.195
+            0.091
           ],
           "face": 0,
           "look": "corba",
@@ -2547,9 +2566,9 @@
           "who": "baba",
           "do": "sit",
           "to": [
-            -0.26,
+            -0.08,
             -0.06,
-            0.195
+            0.091
           ],
           "face": 0,
           "look": "corba"
@@ -2706,7 +2725,14 @@
           "do": "nod",
           "look": "yolcu"
         }
-      ]
+      ],
+      "spots": {
+        "ocakOnu": [
+          0.18,
+          0.25,
+          0.15
+        ]
+      }
     },
     {
       "id": "p5",
@@ -3121,7 +3147,8 @@
             0.08
           ],
           "look": "reader",
-          "len": 2.4
+          "len": 2.6,
+          "hangUp": true
         },
         {
           "cue": [
@@ -3154,7 +3181,8 @@
             0.08
           ],
           "look": "reader",
-          "len": 2.0
+          "len": 2.0,
+          "hangUp": true
         },
         {
           "cue": [
