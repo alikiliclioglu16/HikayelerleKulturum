@@ -105,7 +105,7 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
   const dioramas = await Promise.all(list.map((b) => (b.cover.model ? dioramaCanvases(b, 700) : Promise.resolve(null))));
   scene.setItems(culture);
   scene.setBooks(
-    list.map((b, i) => ({ id: b.id, cover: covers[i], spine: b.cover.color ?? '#1C3F8C', hero: b.hero, carpet: b.carpet, model: b.cover.model, live: b.cover.live, diorama: dioramas[i] ?? undefined })),
+    list.map((b, i) => ({ id: b.id, cover: covers[i], spine: b.cover.color ?? '#1C3F8C', hero: b.hero, carpet: b.carpet, model: b.cover.model, shell: b.cover.shell, live: b.cover.live, diorama: dioramas[i] ?? undefined })),
   );
 
   /* ---------- stats & sound ---------- */

@@ -872,6 +872,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/kapadokya.glb",
+        "shell": true,
         "scene": "art/p1-arka.webp",
         "live": {
           "regions": [
@@ -1007,6 +1008,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/marti-simit.glb",
+        "shell": true,
         "scene": "art/p1-arka.webp",
         "live": {
           "regions": [
@@ -1137,6 +1139,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/davulcu-dede.glb",
+        "shell": true,
         "scene": "art/p5-arka.webp",
         "live": {
           "regions": [
@@ -1284,6 +1287,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/karagoz-hacivat.glb",
+        "shell": true,
         "scene": "art/perde-arka.webp",
         "live": {
           "regions": [
@@ -1440,6 +1444,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/mangala.glb",
+        "shell": true,
         "scene": "art/kapak-arka.webp",
         "live": {
           "regions": [
@@ -1714,6 +1719,7 @@
         "src": "kapak.webp",
         "titled": false,
         "model": "/models/kapak/yolcu-misafir.glb",
+        "shell": true,
         "scene": "art/oda-arka.webp",
         "live": {
           "regions": [
