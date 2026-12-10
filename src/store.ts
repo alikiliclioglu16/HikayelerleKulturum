@@ -50,10 +50,15 @@ const defaults: Data = {
   hints: [],
 };
 
+/** A new copy of the defaults (a JSON copy: structuredClone is missing on iOS before 15.4). */
+function fresh(): Data {
+  return JSON.parse(JSON.stringify(defaults)) as Data;
+}
+
 function load(): Data {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return structuredClone(defaults);
+    if (!raw) return fresh();
     const d = JSON.parse(raw) as Partial<Data>;
     const settings = { ...defaults.settings, ...(d.settings ?? {}) };
     // old settings: English was removed, and every book is now read in its one (full) text
@@ -75,7 +80,7 @@ function load(): Data {
       hints: d.hints ?? [],
     };
   } catch {
-    return structuredClone(defaults);
+    return fresh();
   }
 }
 
@@ -144,7 +149,7 @@ export const store = {
     }
   },
   reset() {
-    data = structuredClone(defaults);
+    data = fresh();
     save();
   },
   subscribe(fn: () => void) {

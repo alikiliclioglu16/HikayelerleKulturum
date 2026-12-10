@@ -425,6 +425,8 @@ function procActorFrom(obj: THREE.Object3D): Actor {
 
 export class BookScene {
   readonly renderer: THREE.WebGLRenderer;
+  /** Stops the guard on the drawing surface (see glGuard) when the scene is closed. */
+  private releaseContext: () => void;
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(32, 1, 0.05, 60);
   private tweens = new Tweens();
@@ -513,7 +515,7 @@ export class BookScene {
 
   constructor(readonly container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'default' });
-    guardContext(this.renderer.domElement);
+    this.releaseContext = guardContext(this.renderer.domElement);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
@@ -1765,6 +1767,14 @@ export class BookScene {
     if (spot) return this.pagePoint(spot[0], spot[2]).setY(PAGE_TOP + spot[1]);
     const m = this.models.find((x) => x.spec.id === name) ?? this.models.find((x) => x.word === name);
     if (m) return m.actor.root.position.clone().add(new THREE.Vector3(0, m.actor.height * 0.6, 0));
+    // a thing painted on a backdrop (the corridor window): the middle of its hotspot
+    for (const l of this.layers) {
+      const h = l.built.hotspots.find((s) => s.word === name);
+      if (!h) continue;
+      const [x, y, w, hh] = h.rect;
+      l.mesh.updateMatrixWorld();
+      return l.mesh.localToWorld(new THREE.Vector3((x + w / 2 - 0.5) * l.width, (1 - y - hh / 2) * l.height, 0.01));
+    }
     return null;
   }
 
@@ -2474,6 +2484,10 @@ export class BookScene {
     this.scene.environment?.dispose();
     this.screen?.rt.dispose();
     this.renderer.dispose();
+    // give the drawing surface back now: browsers keep only about 16 of them, and a page that opens one book
+    // after another would otherwise lose the oldest ones (and phones run short of memory)
+    this.releaseContext();
+    this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
   }
 }

@@ -15,18 +15,34 @@ function reload() {
   location.reload();
 }
 
+/**
+ * Watch a scene's drawing surface. Returns `release`, called when the scene is closed: a surface given back on
+ * purpose (or one the browser takes from a closed scene) must not reload the page.
+ */
 export function guardContext(canvas: HTMLCanvasElement) {
   let timer = 0;
-  canvas.addEventListener('webglcontextlost', (e) => {
+  let released = false;
+  const lost = (e: Event) => {
+    if (released || !canvas.isConnected) return;
     e.preventDefault();
     window.clearTimeout(timer);
     // wait for the browser to give it back; if it does not, reload anyway
-    timer = window.setTimeout(reload, 2500);
-  });
-  canvas.addEventListener('webglcontextrestored', () => {
+    timer = window.setTimeout(() => {
+      if (!released && canvas.isConnected) reload();
+    }, 2500);
+  };
+  const restored = () => {
     window.clearTimeout(timer);
-    reload();
-  });
+    if (!released && canvas.isConnected) reload();
+  };
+  canvas.addEventListener('webglcontextlost', lost);
+  canvas.addEventListener('webglcontextrestored', restored);
+  return () => {
+    released = true;
+    window.clearTimeout(timer);
+    canvas.removeEventListener('webglcontextlost', lost);
+    canvas.removeEventListener('webglcontextrestored', restored);
+  };
 }
 
 /** True when this browser can draw the 3D scenes at all. */

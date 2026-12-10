@@ -3388,20 +3388,20 @@
         },
         {
           "cue": [
+            "ve"
+          ],
+          "who": "say_0",
+          "do": "vanish",
+          "wait": 0.6
+        },
+        {
+          "cue": [
             "ıslak"
           ],
           "who": "dede",
           "do": "turn",
           "face": 0,
           "look": "tekne"
-        },
-        {
-          "cue": [
-            "ve"
-          ],
-          "who": "say_0",
-          "do": "vanish",
-          "wait": 0.6
         },
         {
           "cue": [

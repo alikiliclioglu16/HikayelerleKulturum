@@ -53,6 +53,19 @@ export interface ShelfBook {
  */
 export const HEROES: Record<string, { url: string; height: number; name: string }> = {};
 
+/**
+ * Run `fn` over the list a few at a time, in the list's order: on a phone the first books and things on the shelf
+ * arrive first instead of all of them sharing the line at once.
+ */
+async function inTurn<T>(list: T[], n: number, fn: (x: T) => Promise<void>) {
+  let k = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(n, list.length) }, async () => {
+      while (k < list.length) await fn(list[k++]);
+    }),
+  );
+}
+
 const SHELF_Y = 1.84;
 const SHELF_DEPTH = 0.46;
 const ITEM_Z = 0.22;
@@ -146,6 +159,8 @@ const invisible = new THREE.MeshBasicMaterial({ visible: false });
 
 export class HomeScene {
   readonly renderer: THREE.WebGLRenderer;
+  /** Stops the guard on the drawing surface (see glGuard) when the scene is closed. */
+  private releaseContext: () => void;
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
   private tweens = new Tweens();
@@ -189,7 +204,7 @@ export class HomeScene {
 
   constructor(readonly host: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'default' });
-    guardContext(this.renderer.domElement);
+    this.releaseContext = guardContext(this.renderer.domElement);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
@@ -388,36 +403,34 @@ export class HomeScene {
     if (!withModels.length) return;
     const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
     const loader = new GLTFLoader();
-    await Promise.all(
-      withModels.map(async (it) => {
-        try {
-          const gltf = await loader.loadAsync(it.def.model!);
-          if (this.disposed) return;
-          const obj = gltf.scene;
-          obj.traverse((n) => {
-            const m = n as THREE.Mesh;
-            if (m.isMesh) {
-              m.castShadow = true;
-              m.receiveShadow = true;
-            }
-          });
-          if (it.def.rotY) obj.rotation.y = THREE.MathUtils.degToRad(it.def.rotY);
-          const wrap = new THREE.Group();
-          wrap.add(obj);
-          // models may be a little deeper than the drawn placeholders (a saucer, an island): they may use the whole shelf
-          fitToSlot(wrap, (it.def.height ?? CULTURE_BUILDERS[it.def.id]?.h ?? 0.45) * ITEM_SCALE, it.w, MODEL_D);
-          it.pivot.remove(it.inner);
-          disposeObject(it.inner);
-          it.inner = wrap;
-          it.glow = glowMats(wrap);
-          it.pivot.add(wrap);
-          this.sizeHit(it);
-          this.invalidate();
-        } catch (e) {
-          console.warn(`Model yüklenemedi: ${it.def.model}`, e);
-        }
-      }),
-    );
+    await inTurn(withModels, 4, async (it) => {
+      try {
+        const gltf = await loader.loadAsync(it.def.model!);
+        if (this.disposed) return;
+        const obj = gltf.scene;
+        obj.traverse((n) => {
+          const m = n as THREE.Mesh;
+          if (m.isMesh) {
+            m.castShadow = true;
+            m.receiveShadow = true;
+          }
+        });
+        if (it.def.rotY) obj.rotation.y = THREE.MathUtils.degToRad(it.def.rotY);
+        const wrap = new THREE.Group();
+        wrap.add(obj);
+        // models may be a little deeper than the drawn placeholders (a saucer, an island): they may use the whole shelf
+        fitToSlot(wrap, (it.def.height ?? CULTURE_BUILDERS[it.def.id]?.h ?? 0.45) * ITEM_SCALE, it.w, MODEL_D);
+        it.pivot.remove(it.inner);
+        disposeObject(it.inner);
+        it.inner = wrap;
+        it.glow = glowMats(wrap);
+        it.pivot.add(wrap);
+        this.sizeHit(it);
+        this.invalidate();
+      } catch (e) {
+        console.warn(`Model yüklenemedi: ${it.def.model}`, e);
+      }
+    });
   }
 
   /* ---------------- books ---------------- */
@@ -459,72 +472,70 @@ export class HomeScene {
     if (!withModels.length) return;
     const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
     const loader = new GLTFLoader();
-    await Promise.all(
-      withModels.map(async ({ b, i }) => {
-        try {
-          const gltf = await loader.loadAsync(b.model!);
-          if (this.disposed) return;
-          const cover = new LivingCover(gltf.scene, b.live ?? { regions: [] });
-          const box = cover.bounds;
-          const size = box.getSize(new THREE.Vector3());
-          const sc = BOOK_H / size.y;
-          // a deep diorama is pressed to the depth of the others (a third of its height, as deep as the first books), so it stands on the
-          // shelf as one book and not as a front frame with a second one far behind it; one set into a book of its own
-          // is pressed to the depth of a book
-          const zf = Math.min(1, (size.y * (b.shell ? 0.2 : 0.33)) / size.z);
-          const r = cover.root;
-          r.scale.set(sc, sc, sc * zf);
-          // centred like the flat book; the back cover where the flat book's back was, the relief stands out in front
-          r.position.set(-((box.min.x + box.max.x) / 2) * sc, -((box.min.y + box.max.y) / 2) * sc, -BOOK_D / 2 - box.min.z * sc * zf);
-          const book = this.books[i];
-          // the sculpted covers are open windows (a diorama: the figures stand free inside the tile frame); the
-          // painted cover with its title is the scene behind them, at the back of the book
-          const back = new THREE.Mesh(
-            new THREE.PlaneGeometry(size.x * sc * 0.985, size.y * sc * 0.985),
-            new THREE.MeshStandardMaterial({ map: tex(b.diorama?.backdrop ?? b.cover), roughness: 0.9, color: '#E9E4DA' }),
+    await inTurn(withModels, 4, async ({ b, i }) => {
+      try {
+        const gltf = await loader.loadAsync(b.model!);
+        if (this.disposed) return;
+        const cover = new LivingCover(gltf.scene, b.live ?? { regions: [] });
+        const box = cover.bounds;
+        const size = box.getSize(new THREE.Vector3());
+        const sc = BOOK_H / size.y;
+        // a deep diorama is pressed to the depth of the others (a third of its height, as deep as the first books), so it stands on the
+        // shelf as one book and not as a front frame with a second one far behind it; one set into a book of its own
+        // is pressed to the depth of a book
+        const zf = Math.min(1, (size.y * (b.shell ? 0.2 : 0.33)) / size.z);
+        const r = cover.root;
+        r.scale.set(sc, sc, sc * zf);
+        // centred like the flat book; the back cover where the flat book's back was, the relief stands out in front
+        r.position.set(-((box.min.x + box.max.x) / 2) * sc, -((box.min.y + box.max.y) / 2) * sc, -BOOK_D / 2 - box.min.z * sc * zf);
+        const book = this.books[i];
+        // the sculpted covers are open windows (a diorama: the figures stand free inside the tile frame); the
+        // painted cover with its title is the scene behind them, at the back of the book
+        const back = new THREE.Mesh(
+          new THREE.PlaneGeometry(size.x * sc * 0.985, size.y * sc * 0.985),
+          new THREE.MeshStandardMaterial({ map: tex(b.diorama?.backdrop ?? b.cover), roughness: 0.9, color: '#E9E4DA' }),
+        );
+        back.position.set(0, 0, -BOOK_D / 2 + 0.004);
+        back.receiveShadow = true;
+        book.mesh.add(back);
+        if (b.diorama) {
+          // the title hangs at the top of the window, just in front of the frame, and floats a little
+          const w = size.x * sc * 0.68;
+          const t = b.diorama.title;
+          const h = (w * t.height) / t.width;
+          const card = new THREE.Mesh(
+            new THREE.PlaneGeometry(w, h),
+            new THREE.MeshBasicMaterial({ map: tex(t), transparent: true, depthWrite: false, toneMapped: false }),
           );
-          back.position.set(0, 0, -BOOK_D / 2 + 0.004);
-          back.receiveShadow = true;
-          book.mesh.add(back);
-          if (b.diorama) {
-            // the title hangs at the top of the window, just in front of the frame, and floats a little
-            const w = size.x * sc * 0.68;
-            const t = b.diorama.title;
-            const h = (w * t.height) / t.width;
-            const card = new THREE.Mesh(
-              new THREE.PlaneGeometry(w, h),
-              new THREE.MeshBasicMaterial({ map: tex(t), transparent: true, depthWrite: false, toneMapped: false }),
-            );
-            card.renderOrder = 2;
-            const top = (size.y * sc) / 2 - size.y * sc * 0.075;
-            card.position.set(0, top - h / 2, -BOOK_D / 2 + (box.max.z - box.min.z) * sc * zf + 0.012);
-            card.userData.baseY = card.position.y;
-            book.mesh.add(card);
-            book.title = card;
-          }
-          if (b.shell) {
-            // the book round the shadow box: back cover, spine and page edges like the flat book, open at the front;
-            // a hair inside the sculpted frame, so the frame's own edges show where it has them
-            const mats = book.mesh.material as THREE.Material[];
-            const d = (box.max.z - box.min.z) * sc * zf * 0.97;
-            const shell = new THREE.Mesh(new THREE.BoxGeometry(size.x * sc * 0.975, size.y * sc * 0.975, d), [mats[0], mats[1], mats[2], mats[3], invisible, mats[5]]);
-            shell.position.set(0, 0, -BOOK_D / 2 + d / 2 + 0.002);
-            shell.castShadow = true;
-            shell.receiveShadow = true;
-            book.mesh.add(shell);
-          }
-          book.mesh.material = invisible;
-          book.mesh.castShadow = false;
-          book.mesh.add(r);
-          book.cover = cover;
-          book.glow = glowMats(r);
-          cover.calm = this.reducedMotion;
-          this.invalidate();
-        } catch (e) {
-          console.warn('Kapak modeli yüklenemedi', b.model, e);
+          card.renderOrder = 2;
+          const top = (size.y * sc) / 2 - size.y * sc * 0.075;
+          card.position.set(0, top - h / 2, -BOOK_D / 2 + (box.max.z - box.min.z) * sc * zf + 0.012);
+          card.userData.baseY = card.position.y;
+          book.mesh.add(card);
+          book.title = card;
         }
-      }),
-    );
+        if (b.shell) {
+          // the book round the shadow box: back cover, spine and page edges like the flat book, open at the front;
+          // a hair inside the sculpted frame, so the frame's own edges show where it has them
+          const mats = book.mesh.material as THREE.Material[];
+          const d = (box.max.z - box.min.z) * sc * zf * 0.97;
+          const shell = new THREE.Mesh(new THREE.BoxGeometry(size.x * sc * 0.975, size.y * sc * 0.975, d), [mats[0], mats[1], mats[2], mats[3], invisible, mats[5]]);
+          shell.position.set(0, 0, -BOOK_D / 2 + d / 2 + 0.002);
+          shell.castShadow = true;
+          shell.receiveShadow = true;
+          book.mesh.add(shell);
+        }
+        book.mesh.material = invisible;
+        book.mesh.castShadow = false;
+        book.mesh.add(r);
+        book.cover = cover;
+        book.glow = glowMats(r);
+        cover.calm = this.reducedMotion;
+        this.invalidate();
+      } catch (e) {
+        console.warn('Kapak modeli yüklenemedi', b.model, e);
+      }
+    });
   }
 
   /** Living covers move, shine and twinkle (unless calm). Returns true while something moves. */
@@ -1099,6 +1110,10 @@ export class HomeScene {
     disposeObject(this.scene);
     this.scene.environment?.dispose();
     this.renderer.dispose();
+    // give the drawing surface back now: browsers keep only about 16 of them, and a page that opens one book
+    // after another would otherwise lose the oldest ones (and phones run short of memory)
+    this.releaseContext();
+    this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
   }
 }

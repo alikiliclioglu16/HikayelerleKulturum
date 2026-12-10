@@ -1477,6 +1477,10 @@
         "tr": "Hoca yeniden komşusunun {kapısını|kapı} çalmış. “{Kazanını|kazan} bir daha {ödünç} verir misin?” diye sormuş. Komşusu hemen kazanı getirmiş. “Belki yine küçük bir {tencere} verir.” diye düşünmüş. Kazanın nasıl {doğurabileceğini|doğurmak} sorgulamamış. Hoca teşekkür edip kazanı almış.",
         "en": ""
       },
+      "culture": {
+        "tr": "Duyduğumuz bir şeyin olup olamayacağını düşünmeden ona inanmak bizi yanıltabilir. Komşu, kazanın yine tencere doğuracağını umduğu için hiç sorgulamadan kazanı verdi. “Bu mümkün mü?” diye sormak, doğruyu bulmamıza yardım eder.",
+        "en": ""
+      },
       "models": [
         {
           "src": "/models/masal/aksehir-kapisi.glb",

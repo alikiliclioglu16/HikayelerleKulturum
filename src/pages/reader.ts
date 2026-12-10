@@ -19,11 +19,13 @@ const DEFAULT_TABLE: TableModel[] = [
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r(null)));
 
 export async function renderReader(root: HTMLElement, bookId: string, startPage?: number): Promise<() => void> {
-  const shell = h('div', { class: 'reader', role: 'application', 'aria-label': 'Kitap okuyucu' }, h('div', { class: 'loading' }, 'Kitap açılıyor…'));
+  // a landmark, not role=application: screen readers can still read the story text in their usual way
+  const shell = h('div', { class: 'reader', role: 'main', 'aria-label': 'Kitap okuyucu' }, h('div', { class: 'loading' }, 'Kitap açılıyor…'));
   root.replaceChildren(shell);
 
   const [book, listing] = await Promise.all([loadBook(bookId), loadListing(), fonts()]);
   const listingItem = listing.find((b) => b.id === bookId)!;
+  document.title = `${book.title} | Hikâyelerle Kültürüm`;
   const narrator = new Narrator();
   narrator.rate = store.settings.rate;
 
@@ -654,16 +656,34 @@ export async function renderReader(root: HTMLElement, bookId: string, startPage?
   }
 
   function sheetWith(title: string, onClose: (() => void) | null, ...body: Node[]) {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const close = () => {
       if (!backdrop.isConnected) return;
       backdrop.remove();
       onClose?.();
+      // keyboard users land back on the button that opened the sheet
+      if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true });
     };
     const closeBtn = h('button', { class: 'btn light small icon-only close', type: 'button', 'aria-label': 'Kapat' }, icon.close());
     closeBtn.addEventListener('click', close);
     const dlg = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, closeBtn, h('h2', null, title), ...body);
     const backdrop = h('div', { class: 'sheet-backdrop' }, dlg);
     backdrop.addEventListener('click', (e) => e.target === backdrop && close());
+    // Tab stays inside the open sheet (it is modal)
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const items = [...dlg.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]')];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
     (backdrop as HTMLElement & { close?: () => void }).close = close;
     shell.append(backdrop);
     closeBtn.focus();
