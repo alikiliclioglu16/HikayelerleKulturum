@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { guardContext } from '../three/glGuard';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { Tweens, ease } from '../three/tween';
@@ -40,6 +41,8 @@ export interface ShelfBook {
   carpet?: CarpetDesign;
   /** A sculpted 3D book (GLB) used instead of the flat cover on the shelf, and how its cover comes alive. */
   model?: string;
+  /** Set the sculpted cover into a book of its own (see the cover's `shell` in books/index.json). */
+  shell?: boolean;
   live?: LiveCover;
 }
 
@@ -186,6 +189,7 @@ export class HomeScene {
 
   constructor(readonly host: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'default' });
+    guardContext(this.renderer.domElement);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
@@ -465,8 +469,9 @@ export class HomeScene {
           const size = box.getSize(new THREE.Vector3());
           const sc = BOOK_H / size.y;
           // a deep diorama is pressed to the depth of the others (a third of its height, as deep as the first books), so it stands on the
-          // shelf as one book and not as a front frame with a second one far behind it
-          const zf = Math.min(1, (size.y * 0.33) / size.z);
+          // shelf as one book and not as a front frame with a second one far behind it; one set into a book of its own
+          // is pressed to the depth of a book
+          const zf = Math.min(1, (size.y * (b.shell ? 0.2 : 0.33)) / size.z);
           const r = cover.root;
           r.scale.set(sc, sc, sc * zf);
           // centred like the flat book; the back cover where the flat book's back was, the relief stands out in front
@@ -496,6 +501,17 @@ export class HomeScene {
             card.userData.baseY = card.position.y;
             book.mesh.add(card);
             book.title = card;
+          }
+          if (b.shell) {
+            // the book round the shadow box: back cover, spine and page edges like the flat book, open at the front;
+            // a hair inside the sculpted frame, so the frame's own edges show where it has them
+            const mats = book.mesh.material as THREE.Material[];
+            const d = (box.max.z - box.min.z) * sc * zf * 0.97;
+            const shell = new THREE.Mesh(new THREE.BoxGeometry(size.x * sc * 0.975, size.y * sc * 0.975, d), [mats[0], mats[1], mats[2], mats[3], invisible, mats[5]]);
+            shell.position.set(0, 0, -BOOK_D / 2 + d / 2 + 0.002);
+            shell.castShadow = true;
+            shell.receiveShadow = true;
+            book.mesh.add(shell);
           }
           book.mesh.material = invisible;
           book.mesh.castShadow = false;

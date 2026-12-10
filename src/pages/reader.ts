@@ -196,6 +196,16 @@ export async function renderReader(root: HTMLElement, bookId: string, startPage?
     const reset = { left: '', right: '', top: '', bottom: '', width: '', height: '', maxHeight: '', transform: '' };
     const wide = { x: 0, y: barH, w: W, h: H - barH - ctrlH };
 
+    if (H < 560 && W / H >= 1.3) {
+      // a phone held sideways: print on the page would be too small to read, so the text card stands on the left
+      // and the pop-up fills the rest of the screen
+      setMode('portrait');
+      const cardW = Math.round(Math.min(440, Math.max(260, W * 0.42)));
+      Object.assign(textEl.style, reset, { left: '12px', top: `${barH + 2}px`, bottom: `${ctrlH}px`, width: `${cardW}px`, maxHeight: 'none', fontSize: `${big ? 22 : 18}px` });
+      const x = 12 + cardW + 6;
+      scene.setLayout({ x, y: barH - 8, w: W - x, h: H - barH + 8 - ctrlH + 12 }, { x: 0, y: barH - 8, w: W, h: H - barH + 8 - ctrlH });
+      return;
+    }
     if (W / H >= 0.95 && W >= 640) {
       setMode('book');
       // the text card stays for screen readers only

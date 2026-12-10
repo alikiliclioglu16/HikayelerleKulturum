@@ -105,7 +105,7 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
   const dioramas = await Promise.all(list.map((b) => (b.cover.model ? dioramaCanvases(b, 700) : Promise.resolve(null))));
   scene.setItems(culture);
   scene.setBooks(
-    list.map((b, i) => ({ id: b.id, cover: covers[i], spine: b.cover.color ?? '#1C3F8C', hero: b.hero, carpet: b.carpet, model: b.cover.model, live: b.cover.live, diorama: dioramas[i] ?? undefined })),
+    list.map((b, i) => ({ id: b.id, cover: covers[i], spine: b.cover.color ?? '#1C3F8C', hero: b.hero, carpet: b.carpet, model: b.cover.model, shell: b.cover.shell, live: b.cover.live, diorama: dioramas[i] ?? undefined })),
   );
 
   /* ---------- stats & sound ---------- */
@@ -471,7 +471,8 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
     shelfPrev.hidden = scene.offset >= scene.maxOff - 0.01;
     shelfNext.hidden = scene.offset <= -scene.maxOff + 0.01;
     hint.style.top = `${sBottom + 18}px`;
-    const narrowNow = shell.clientWidth < 720;
+    // the motif note and the hint share the band under the shelf: where they would meet, the hint goes first
+    const narrowNow = shell.clientWidth < 1100;
     motifCap.style.top = `${sBottom + 14}px`;
     motifCap.style.visibility = narrowNow && !hint.hidden ? 'hidden' : '';
     if (focused !== null) {

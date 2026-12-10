@@ -857,6 +857,7 @@ main {
   position: relative;
   width: min(560px, 100%);
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow-y: auto;
   padding: 26px 26px 22px;
   border-radius: var(--r-l);
@@ -1628,6 +1629,12 @@ input[type='checkbox'].switch:checked::after {
   }
   .home-hint {
     font-size: 14px;
+    /* on a phone the line may wrap, it never runs off the screen */
+    white-space: normal;
+    text-align: center;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    line-height: 1.3;
   }
 }
 
@@ -1927,6 +1934,7 @@ button.t-card:hover .t-stage img {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   width: min(900px, 100%);
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow: hidden;
   border-radius: var(--r-l);
   background: var(--white);
@@ -2334,4 +2342,23 @@ button.t-card:hover .t-stage img {
 .reader-controls .btn.on {
   --bg: var(--saffron);
   --edge-c: #c98a1c;
+}
+
+/* the smallest phones (380 px wide and less): the reading controls get a little smaller so all six fit */
+@media (max-width: 380px) {
+  .reader-controls {
+    gap: 5px;
+    padding: 6px;
+    bottom: 8px;
+  }
+  .reader-controls .btn.icon-only {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .reader-controls .play {
+    width: 54px;
+    height: 44px;
+    min-height: 44px;
+  }
 }

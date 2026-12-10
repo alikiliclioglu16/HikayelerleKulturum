@@ -2,6 +2,7 @@ import './styles.css';
 import { h } from './ui/dom';
 import { page } from './ui/shell';
 import { startStarTrail } from './ui/starTrail';
+import { hasWebGL } from './three/glGuard';
 
 const app = document.getElementById('app')!;
 startStarTrail();
@@ -45,6 +46,21 @@ async function route() {
   } catch (err) {
     console.error(err);
     if (id !== routeId) return;
+    if (!hasWebGL()) {
+      // the books are 3D scenes: a browser that cannot draw them gets a clear word instead of a broken page
+      app.replaceChildren(
+        ...page(
+          'none',
+          h(
+            'div',
+            { class: 'empty', style: 'margin-top:24px' },
+            h('h1', { style: 'color:var(--cobalt)' }, 'Bu tarayıcı kitapları gösteremiyor'),
+            h('p', null, 'Kitaplar 3B resimlerle açılıyor. Lütfen Chrome, Safari, Edge ya da Firefox’un güncel bir sürümüyle aç; tarayıcının ayarlarında donanım hızlandırmanın açık olduğundan emin ol.'),
+          ),
+        ),
+      );
+      return;
+    }
     app.replaceChildren(
       ...page(
         'none',

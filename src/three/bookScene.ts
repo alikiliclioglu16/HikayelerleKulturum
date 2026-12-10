@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { guardContext } from './glGuard';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { Tweens, ease } from './tween';
 import { loadActor, loadGltf, play, type Actor } from '../home3d/actors';
@@ -512,6 +513,7 @@ export class BookScene {
 
   constructor(readonly container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'default' });
+    guardContext(this.renderer.domElement);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NeutralToneMapping;

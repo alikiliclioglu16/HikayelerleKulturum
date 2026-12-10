@@ -1,0 +1,15 @@
+{
+  "name": "Hikâyelerle Kültürüm",
+  "short_name": "Kültürüm",
+  "description": "Türk kültürüyle büyüyen, sesli ve açılır sayfalı Türkçe resimli kitaplar.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F3F7F8",
+  "theme_color": "#1C3F8C",
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/logo/logo-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
