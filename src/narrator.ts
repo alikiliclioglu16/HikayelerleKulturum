@@ -108,6 +108,7 @@ export class Narrator {
 
   stop() {
     this.session++;
+    this.clipEl?.pause();
     this.timers.forEach((t) => clearTimeout(t));
     this.timers = [];
     cancelAnimationFrame(this.raf);
@@ -288,6 +289,17 @@ export class Narrator {
       this.timers.push(window.setTimeout(() => id === this.session && h.onWord(wi), (marks[wi] - base) * 1000));
     }
     this.timers.push(window.setTimeout(() => id === this.session && h.onEnd(), (marks[wordsCount] - base) * 1000 + 300));
+  }
+
+  private clipEl?: HTMLAudioElement;
+  /** Play a short recording (a thing's name said by a person); the device voice says the text if it cannot play. */
+  sayClip(src: string, text: string) {
+    this.stop();
+    const el = (this.clipEl ??= new Audio());
+    el.preload = 'auto';
+    el.src = src;
+    el.currentTime = 0;
+    el.play().catch(() => this.say(text));
   }
 
   /** Say a single word or phrase (tap on a word). */

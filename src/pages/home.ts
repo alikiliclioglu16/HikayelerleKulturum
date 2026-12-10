@@ -167,7 +167,7 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
     closePop();
     const c = culture[i];
     const say = h('button', { class: 'round-btn small cp-say', type: 'button', 'aria-label': `${c.name} kelimesini dinle` }, icon.speaker());
-    say.addEventListener('click', () => speak(c.name, true));
+    say.addEventListener('click', () => speak(c.name, true, c.id));
     popEl = h(
       'div',
       { class: 'culture-pop', role: 'status' },
@@ -199,12 +199,14 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
   }
 
   let duckTimer = 0;
-  function speak(text: string, force = false) {
+  function speak(text: string, force = false, clipId?: string) {
     if (!store.settings.sound && !force) return;
     sfx.duck(true);
     window.clearTimeout(duckTimer);
     duckTimer = window.setTimeout(() => sfx.duck(false), 2600);
-    narrator.say(text);
+    // the shelf things have their names recorded (public/sesler/ad); everything else is said by the device voice
+    if (clipId) narrator.sayClip(`/sesler/ad/${clipId}.mp3`, text);
+    else narrator.say(text);
   }
 
   function activateItem(i: number) {
@@ -216,7 +218,7 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
     store.addTreasure(c.id, 'raf');
     sfx.item(c.id, i);
     if (isNew) sfx.chime();
-    speak(c.name);
+    speak(c.name, false, c.id);
     showPop(i, isNew);
     updateStats();
     if (!hint.hidden) {
