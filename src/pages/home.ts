@@ -22,9 +22,6 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
   const sceneHost = h('div', { class: 'scene-host' });
   const vignette = h('div', { class: 'vignette', 'aria-hidden': 'true' });
 
-  const statPages = h('span', null);
-  const statCulture = h('span', null);
-  const stats = h('div', { class: 'home-stats' }, statPages, statCulture);
   const soundBtn = h('button', { class: 'round-btn', type: 'button' });
   const musicBtn = h('button', { class: 'round-btn', type: 'button' });
   const hud = h(
@@ -34,7 +31,6 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
       'div',
       { class: 'home-left' },
       h('a', { class: 'home-brand', href: '#/' }, tulipLogo(), h('span', { class: 'wm' }, h('span', null, 'Hikâyelerle'), ' ', h('span', null, 'Kültürüm'))),
-      stats,
     ),
     h(
       'nav',
@@ -110,13 +106,7 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
 
   /* ---------- stats & sound ---------- */
   function updateStats() {
-    const ready = list.filter((b) => b.status === 'ready');
-    const total = ready.reduce((a, b) => a + (b.pages ?? 0), 0);
-    const read = ready.reduce((a, b) => a + store.progress(b.id).read.length, 0);
-    statPages.replaceChildren(icon.star(), `${read}/${total}`);
-    statCulture.replaceChildren(icon.tulip(), `${store.culture.length}/${culture.length}`);
-    stats.setAttribute('aria-label', `${total} sayfanın ${read} tanesi okundu.`);
-    stats.title = 'Okunan sayfalar, keşfedilen raf nesneleri';
+    // (the star and tulip counters at the top are gone: no scores on the shelf)
     cards.forEach(({ book, card }) => {
       if (book.status === 'soon') return;
       const prog = store.progress(book.id);

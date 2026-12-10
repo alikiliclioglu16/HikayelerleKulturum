@@ -3827,8 +3827,8 @@
         },
         {
           "id": "ali",
-          "x": 0.24,
-          "z": 0.36,
+          "x": 0.13,
+          "z": 0.34,
           "rotY": 20,
           "look": "adam"
         },
@@ -3862,7 +3862,7 @@
           ],
           "who": "adam",
           "do": "receive",
-          "target": "ekmekPosu",
+          "target": "ekmekPosuEl",
           "look": "ali",
           "focus": true
         },

@@ -365,11 +365,23 @@ export const HELD: Record<string, () => THREE.Object3D> = {
   ...TREN_HELD,
   ...MARKET_HELD,
   // Mahalle Fırını
-  /** The baker's long wooden peel, held level and pointing ahead. */
-  kurek: () => glbHeld('/models/firin/firin-kuregi.glb', 0.0095, { word: 'kürek', atHeight: 0.45, ahead: 0.42 }),
+  /** The baker's long wooden peel, held upright in his right hand like a staff: the blade up, the hand round the
+   *  lower part of the handle. */
+  kurek: () => {
+    const g = new THREE.Group();
+    Object.assign(g.userData, { word: 'kürek', hand: 'R' });
+    const peel = glbHeld('/models/firin/firin-kuregi.glb', 0.0095, {});
+    // the blade is at the model's +z end: turned so it points up; the hand a third of the way up the handle
+    peel.rotation.x = -Math.PI / 2;
+    peel.position.set(0, 0.075, 0.01);
+    g.add(peel);
+    return g;
+  },
   somun: () => glbHeld('/models/firin/ekmek-somun.glb', 0.024, { word: 'ekmek', atHeight: 0.42, ahead: 0.22 }),
   ekmekDilimi: () => glbHeld('/models/firin/ekmek-dilimi.glb', 0.014, { word: 'dilim', hand: 'R' }),
   ekmekPosu: () => glbHeld('/models/firin/ekmek-posu.glb', 0.1, { word: 'poşet', atHeight: 0.38, ahead: 0.22 }),
+  /** The bag of bread carried in the hand, hanging at the side. */
+  ekmekPosuEl: () => glbHeld('/models/firin/ekmek-posu.glb', 0.1, { word: 'poşet', hand: 'R' }, true),
   /** Can's coins, held up so they show. */
   bozukPara: () => {
     const g = glbHeld('/models/firin/bozuk-para.glb', 0.0028, { word: 'para', hand: 'R' });
