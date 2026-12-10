@@ -1,0 +1,77 @@
+/* Hikâyelerle Kültürüm — Hakkımızda. Tüm üretim stilleri .hk-about altında sınırlıdır. */
+.hk-about{--hk-paper:#faf7ef;--hk-ink:#233c48;--hk-muted:#66746c;--hk-teal:#285e60;--hk-coral:#b65b42;--hk-gold:#d8b36c;--hk-rule:#dfded0;--hk-serif:Georgia,"Times New Roman",serif;--hk-sans:"Segoe UI",Arial,sans-serif;background:var(--hk-paper);color:var(--hk-ink);font-family:var(--hk-sans);font-size:17px;line-height:1.75;isolation:isolate;overflow:hidden}
+.hk-about *,.hk-about *::before,.hk-about *::after{box-sizing:border-box}
+.hk-about h1,.hk-about h2,.hk-about p,.hk-about figure,.hk-about ul,.hk-about dl,.hk-about dd{margin:0}
+.hk-about img{display:block;max-width:100%;height:auto}
+.hk-about .hk-story>*,.hk-about .hk-family>*,.hk-about .hk-team>*,.hk-about .hk-values-layout>*{min-width:0}
+.hk-about a{color:inherit}
+.hk-about .hk-wrap{width:min(100% - 80px,1200px);margin-inline:auto}
+.hk-about .hk-eyebrow{font:600 14px/1.5 var(--hk-sans);letter-spacing:.13em;text-transform:uppercase;color:var(--hk-coral);margin-bottom:22px}
+.hk-about h1,.hk-about h2{font-family:var(--hk-serif);font-weight:400;color:var(--hk-ink);letter-spacing:-.045em;text-wrap:balance}
+.hk-about h1{font-size:clamp(44px,4.55vw,68px);line-height:1.1}
+.hk-about h2{font-size:clamp(34px,3.25vw,46px);line-height:1.17}
+.hk-about h1 em,.hk-about h2 em{font-weight:400;color:var(--hk-coral)}
+.hk-about .hk-button{display:inline-flex;align-items:center;justify-content:center;min-height:53px;min-width:175px;border:1px solid var(--hk-teal);padding:12px 26px;border-radius:7px;background:var(--hk-teal);color:#fffdf6;text-decoration:none;font-size:16px;font-weight:650;line-height:1.4;transition:background-color .18s ease,transform .18s ease}
+.hk-about .hk-button:hover{background:#1b4d50;transform:translateY(-2px)}
+.hk-about a:focus-visible{outline:3px solid #c38a45;outline-offset:5px}
+.hk-about .hk-hero{position:relative;display:grid;grid-template-columns:.93fr 1.07fr;align-items:center;gap:28px;padding-block:55px 54px}
+.hk-about .hk-hero-copy{position:relative;z-index:1;padding-bottom:8px}
+.hk-about .hk-lead{font-size:19px;line-height:1.75;max-width:435px;margin:25px 0 28px;color:#576a69;text-wrap:pretty}
+.hk-about .hk-hero-note{margin-top:17px;color:#707a6e;font-size:14px}
+.hk-about .hk-hero-art{position:relative;margin-right:-42px}
+.hk-about .hk-hero-art img{width:100%;object-fit:contain;aspect-ratio:4/3}
+.hk-about .hk-hero-art figcaption{font:italic 17px/1.5 var(--hk-serif);color:#886b54;text-align:center;margin-top:0}
+.hk-about .hk-facts{display:grid;grid-template-columns:.9fr .8fr 1.3fr;border-top:1px solid var(--hk-rule);border-bottom:1px solid var(--hk-rule);padding-block:24px}
+.hk-about .hk-facts p{padding-inline:30px;border-right:1px solid var(--hk-rule)}
+.hk-about .hk-facts p:first-child{padding-left:0}.hk-about .hk-facts p:last-child{border-right:0}
+.hk-about .hk-facts strong{display:block;font:400 26px/1.3 var(--hk-serif);letter-spacing:-.025em;color:var(--hk-teal)}
+.hk-about .hk-facts span{display:block;color:var(--hk-muted);font-size:14px;line-height:1.6;margin-top:5px}
+.hk-about .hk-story{display:grid;grid-template-columns:.82fr 1.18fr;gap:100px;padding-block:100px 105px}
+.hk-about .hk-prose{font-size:17px;line-height:1.9;color:#58665e;text-wrap:pretty}
+.hk-about .hk-prose p+p{margin-top:22px}
+.hk-about .hk-prose strong{font-weight:650;color:var(--hk-teal)}
+.hk-about .hk-first-paragraph{color:#3c504e;font-size:18px}
+.hk-about .hk-first-paragraph::first-letter{float:left;font:400 76px/.83 var(--hk-serif);padding:11px 10px 0 0;color:var(--hk-coral)}
+.hk-about .hk-prose-end{padding-top:18px;border-top:1px solid var(--hk-rule);font-weight:600;color:var(--hk-teal)}
+.hk-about .hk-book-figure{margin-top:40px}
+.hk-about .hk-book-fan{position:relative;height:300px;margin-inline:5px 0}
+.hk-about .hk-cover{position:absolute;bottom:10px;width:165px;filter:drop-shadow(0 13px 12px #48391f20);transform-origin:center bottom}
+.hk-about .hk-cover-one{left:0;transform:rotate(-12deg);z-index:1}
+.hk-about .hk-cover-two{left:100px;bottom:18px;z-index:3;transform:rotate(2deg)}
+.hk-about .hk-cover-three{left:205px;z-index:2;transform:rotate(13deg)}
+.hk-about .hk-book-figure figcaption{font:italic 15px/1.6 var(--hk-serif);color:#8a775f;margin-top:21px;max-width:350px}
+.hk-about .hk-values{position:relative;background:#244f51;color:#f6f1e5;padding-block:68px 30px}
+.hk-about .hk-values::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:repeating-linear-gradient(90deg,#cda56a 0 48px,#62847b 48px 54px,#244f51 54px 102px)}
+.hk-about .hk-values-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:100px;align-items:start}
+.hk-about .hk-values .hk-eyebrow{color:#d8ba80}
+.hk-about .hk-values h2{color:#fff6e3}
+.hk-about .hk-values h2 em{color:#e3c891}
+.hk-about .hk-values .hk-prose{color:#dfebe1}
+.hk-about .hk-values .hk-prose strong{color:#fff9e9;font-weight:600}
+.hk-about .hk-value-words{list-style:none;display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-top:1px solid #ffffff26;padding:27px 0 0;margin-top:44px;font:400 21px/1.5 var(--hk-serif);color:#edd5a8}
+.hk-about .hk-family{display:grid;grid-template-columns:1.2fr .8fr;gap:110px;align-items:center;padding-block:96px 92px}
+.hk-about .hk-family-copy h2{margin-bottom:29px}
+.hk-about .hk-family-aside{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:36px 40px 85px;background:#f0e8d9;border-radius:46% 46% 8px 8px;text-align:center;min-height:440px;margin-top:15px}
+.hk-about .hk-stitch-line{position:absolute;inset:12px;border:1px dashed #c9b898;border-radius:46% 46% 6px 6px;pointer-events:none}
+.hk-about .hk-aside-kicker{font-size:14px;color:#91765f;margin-bottom:23px}
+.hk-about .hk-family-question{font:400 35px/1.23 var(--hk-serif);letter-spacing:-.04em;color:#2d5054}
+.hk-about .hk-family-question em{color:var(--hk-coral)}
+.hk-about .hk-aside-note{font-size:14px;line-height:1.7;margin-top:23px;color:#7c7465}
+.hk-about .hk-tulip{position:absolute;width:54px;height:60px;bottom:16px;left:calc(50% - 27px);color:#b57253}
+.hk-about .hk-team{display:grid;grid-template-columns:.82fr 1.18fr;gap:100px;padding-block:73px 80px;border-top:1px solid var(--hk-rule)}
+.hk-about .hk-team-intro>p:last-child{font-size:16px;color:var(--hk-muted);margin-top:24px;line-height:1.8}
+.hk-about .hk-credit{display:grid;grid-template-columns:165px 1fr;gap:22px;border-bottom:1px solid var(--hk-rule);padding-block:20px}
+.hk-about .hk-credit:first-child{padding-top:1px}
+.hk-about .hk-credit dt{font-size:14px;font-weight:500;color:#7e806d;line-height:1.7}
+.hk-about .hk-credit dd{font-size:17px;line-height:1.7;font-weight:550;color:#334c4e}
+.hk-about .hk-credit-names{display:grid;grid-template-columns:1fr;row-gap:5px}
+.hk-about .hk-invitation{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:36px 42px;background:#f1e3d5;margin-bottom:70px;border-radius:8px}
+.hk-about .hk-invitation h2{font-size:31px;letter-spacing:-.035em}
+.hk-about .hk-invitation .hk-eyebrow{margin-bottom:9px;font-size:14px}
+.hk-about .hk-invitation .hk-button{flex-shrink:0}
+@media(min-width:1440px){.hk-about .hk-hero{padding-block:65px 62px}.hk-about .hk-hero-art{margin-right:-48px}}
+@media(max-width:1100px){.hk-about .hk-wrap{width:calc(100% - 64px)}.hk-about .hk-hero{gap:14px}.hk-about h1{font-size:52px}.hk-about .hk-hero-art{margin-right:-20px}.hk-about .hk-story,.hk-about .hk-values-layout,.hk-about .hk-team{gap:60px;grid-template-columns:.9fr 1.1fr}.hk-about .hk-family{gap:55px}.hk-about .hk-cover{width:135px}.hk-about .hk-cover-two{left:82px}.hk-about .hk-cover-three{left:165px}.hk-about .hk-book-fan{height:260px}.hk-about .hk-credit{grid-template-columns:132px 1fr;gap:16px}.hk-about .hk-family-aside{padding-inline:25px}.hk-about .hk-family-question{font-size:32px}}
+@media(max-width:800px){.hk-about .hk-wrap{width:calc(100% - 48px)}.hk-about .hk-hero{grid-template-columns:1fr;gap:16px;padding-top:38px;padding-bottom:42px}.hk-about .hk-hero-copy{max-width:600px}.hk-about h1{font-size:clamp(42px,7.8vw,59px);max-width:650px}.hk-about .hk-lead{font-size:18px;max-width:530px;margin-top:24px}.hk-about .hk-hero-art{max-width:590px;width:100%;margin:0 auto}.hk-about .hk-hero-art img{aspect-ratio:4/3}.hk-about .hk-hero-art figcaption{font-size:15px}.hk-about .hk-facts{grid-template-columns:1fr 1fr;padding-block:22px}.hk-about .hk-facts p{padding:0 20px}.hk-about .hk-facts p:nth-child(2){border-right:0}.hk-about .hk-facts p:last-child{grid-column:1/-1;border-top:1px solid var(--hk-rule);padding:18px 0 0;margin-top:18px}.hk-about .hk-facts strong{font-size:24px}.hk-about .hk-story,.hk-about .hk-values-layout,.hk-about .hk-family,.hk-about .hk-team{grid-template-columns:1fr;gap:36px}.hk-about .hk-story{padding-block:60px}.hk-about .hk-story-intro{display:grid;grid-template-columns:1fr 1fr;column-gap:25px;align-items:start}.hk-about .hk-story-intro>.hk-eyebrow{grid-column:1/-1}.hk-about .hk-story-intro h2{font-size:35px}.hk-about .hk-book-figure{margin-top:0}.hk-about .hk-book-fan{height:230px;max-width:260px;margin:auto}.hk-about .hk-cover{width:113px}.hk-about .hk-cover-two{left:66px;bottom:20px}.hk-about .hk-cover-three{left:133px}.hk-about .hk-book-figure figcaption{font-size:14px;text-align:center;margin-top:14px}.hk-about .hk-prose{font-size:17px}.hk-about .hk-values{padding-block:49px 28px}.hk-about .hk-values-layout{gap:30px}.hk-about .hk-value-words{font-size:19px;justify-content:flex-start;gap:10px 28px;margin-top:28px;padding-top:23px}.hk-about .hk-family{padding-block:59px}.hk-about .hk-family-aside{max-width:420px;width:100%;justify-self:center;min-height:440px;margin-top:0}.hk-about .hk-team{padding-block:55px}.hk-about .hk-team-intro h2 br:last-of-type{display:none}.hk-about .hk-credits{width:100%}.hk-about .hk-credit{grid-template-columns:160px 1fr;gap:24px}.hk-about .hk-credit-names{grid-template-columns:1fr 1fr;column-gap:24px}.hk-about .hk-invitation{padding:30px;align-items:flex-start;flex-direction:column;gap:23px;margin-bottom:48px}.hk-about .hk-invitation h2{font-size:30px}}
+@media(max-width:500px){.hk-about .hk-hero{padding-top:32px;padding-bottom:34px}.hk-about .hk-hero .hk-eyebrow{margin-bottom:18px}.hk-about h1{font-size:43px;letter-spacing:-.048em;line-height:1.12}.hk-about .hk-lead{font-size:17px;line-height:1.75;margin:22px 0 25px}.hk-about .hk-hero-note{font-size:14px}.hk-about .hk-hero-art{margin-top:6px}.hk-about .hk-eyebrow{font-size:13px;letter-spacing:.11em;margin-bottom:17px}.hk-about .hk-facts p{padding:0 14px}.hk-about .hk-facts p:first-child{padding-left:0}.hk-about .hk-facts strong{font-size:23px}.hk-about .hk-facts span{font-size:14px}.hk-about .hk-story-intro{display:block}.hk-about .hk-story-intro h2{font-size:36px}.hk-about .hk-story-intro h2 br:last-of-type{display:none}.hk-about .hk-book-figure{margin-top:27px}.hk-about .hk-book-fan{max-width:300px;height:252px}.hk-about .hk-cover{width:133px}.hk-about .hk-cover-two{left:80px}.hk-about .hk-cover-three{left:160px}.hk-about .hk-book-figure figcaption{margin-top:18px}.hk-about .hk-story{gap:35px;padding-block:51px 54px}.hk-about .hk-first-paragraph{font-size:18px}.hk-about .hk-prose{font-size:16px;line-height:1.9}.hk-about .hk-first-paragraph::first-letter{font-size:65px;padding-top:9px}.hk-about h2{font-size:35px}.hk-about .hk-family-copy h2{margin-bottom:23px}.hk-about .hk-family-aside{min-height:425px;padding:35px 24px 80px}.hk-about .hk-family-question{font-size:35px}.hk-about .hk-team{gap:30px}.hk-about .hk-team-intro h2{font-size:35px}.hk-about .hk-credit{grid-template-columns:1fr;gap:6px;padding-block:18px}.hk-about .hk-credit dt{font-size:14px}.hk-about .hk-credit dd{font-size:17px}.hk-about .hk-credit-names{grid-template-columns:1fr;row-gap:3px}.hk-about .hk-invitation{padding:27px 24px;margin-bottom:39px}.hk-about .hk-invitation h2{font-size:29px}.hk-about .hk-invitation .hk-eyebrow{font-size:13px;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.hk-about *,.hk-about *::before,.hk-about *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hk-about .hk-button:hover{transform:none}}
+@media print{.hk-about{overflow:visible;background:white}.hk-about .hk-button{display:none}.hk-about .hk-hero,.hk-about .hk-story,.hk-about .hk-family,.hk-about .hk-team{padding-block:25px}.hk-about section{break-inside:avoid}.hk-about .hk-values{print-color-adjust:exact}.hk-about .hk-invitation{margin-bottom:0}.hk-about .hk-hero-art{margin-right:0}.hk-about .hk-book-fan{height:260px}}
