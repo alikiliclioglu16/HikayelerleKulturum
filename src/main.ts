@@ -33,6 +33,12 @@ async function route() {
       return;
     }
     document.title = 'Hikâyelerle Kültürüm';
+    if (parts[0] === 'hakkimizda') {
+      const { renderAbout } = await import('./pages/about');
+      if (id !== routeId) return;
+      cleanup = renderAbout(app);
+      return;
+    }
     // the word chest and the parents' page are gone
     if (parts[0] === 'sandik' || parts[0] === 'ebeveyn') {
       location.replace('#/');

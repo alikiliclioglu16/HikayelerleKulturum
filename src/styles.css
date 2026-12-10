@@ -2362,3 +2362,98 @@ button.t-card:hover .t-stage img {
     min-height: 44px;
   }
 }
+
+/* ---------- about ---------- */
+
+/* on the shelf: a pill with the word on wide screens, the round (i) button on phones */
+.home-actions .about-btn {
+  width: auto;
+  padding: 0 18px 0 16px;
+  gap: 8px;
+  display: inline-flex;
+  border-radius: 999px;
+  color: var(--cobalt);
+  font-family: var(--font-display);
+  font-size: 16px;
+  text-decoration: none;
+}
+.home-actions .about-btn svg {
+  order: -1;
+}
+.home3d.narrow .home-actions .about-btn {
+  width: 44px;
+  padding: 0;
+}
+.home3d.narrow .home-actions .about-btn .lbl {
+  display: none;
+}
+
+.about {
+  max-width: 980px;
+  margin: 8px auto 0;
+}
+.about h1 {
+  margin: 8px 0 18px;
+  color: var(--cobalt);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 48px);
+}
+.about-text {
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: var(--r-l);
+  background: var(--paper);
+  box-shadow: 0 14px 34px -18px rgba(26, 35, 64, 0.35);
+  font-size: 19px;
+  line-height: 1.7;
+}
+.about-text p {
+  margin: 0 0 16px;
+}
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+.about-text strong {
+  color: var(--cobalt);
+}
+.about h2 {
+  margin: 40px 0 16px;
+  color: var(--cobalt);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.5vw, 34px);
+}
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 42vw), 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.team-card {
+  padding: 24px 26px 22px;
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 26px -16px rgba(26, 35, 64, 0.35);
+}
+.team-ico {
+  display: block;
+  font-size: 34px;
+  line-height: 1;
+}
+.team-card h3 {
+  margin: 12px 0 8px;
+  color: var(--cobalt);
+  font-size: 20px;
+}
+.team-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+.team-card li {
+  margin: 4px 0;
+}
+.about-back {
+  margin-top: 32px;
+}

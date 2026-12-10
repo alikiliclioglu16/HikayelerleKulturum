@@ -35,6 +35,7 @@ export async function renderHome(root: HTMLElement): Promise<() => void> {
     h(
       'nav',
       { class: 'home-actions', 'aria-label': 'Menü' },
+      h('a', { class: 'round-btn about-btn', href: '#/hakkimizda', 'aria-label': 'Hakkımızda', title: 'Hakkımızda' }, h('span', { class: 'lbl' }, 'Hakkımızda'), icon.info()),
       musicBtn,
       soundBtn,
     ),

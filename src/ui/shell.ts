@@ -1,6 +1,6 @@
 import { h, tulipLogo, icon } from './dom';
 
-export function header(active: 'home' | 'none' = 'none') {
+export function header(active: 'home' | 'about' | 'none' = 'none') {
   const link = (href: string, label: string, key: string, extra?: Node) =>
     h('a', { href, 'aria-current': active === key ? 'page' : undefined }, label, extra ?? null);
   return h(
@@ -11,6 +11,7 @@ export function header(active: 'home' | 'none' = 'none') {
       'nav',
       { class: 'site-nav', 'aria-label': 'Ana menü' },
       link('#/', 'Kitaplar', 'home'),
+      link('#/hakkimizda', 'Hakkımızda', 'about'),
     ),
   );
 }
