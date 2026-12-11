@@ -65,6 +65,7 @@
 .hk-about .hk-credit dt{font-size:14px;font-weight:500;color:#7e806d;line-height:1.7}
 .hk-about .hk-credit dd{font-size:17px;line-height:1.7;font-weight:550;color:#334c4e}
 .hk-about .hk-credit-names{display:grid;grid-template-columns:1fr;row-gap:5px}
+.hk-about .hk-privacy{margin-bottom:26px;font-size:14px;line-height:1.6;color:var(--hk-muted)}.hk-about .hk-privacy strong{font-weight:650;color:var(--hk-teal);margin-right:6px}
 .hk-about .hk-invitation{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:36px 42px;background:#f1e3d5;margin-bottom:70px;border-radius:8px}
 .hk-about .hk-invitation h2{font-size:31px;letter-spacing:-.035em}
 .hk-about .hk-invitation .hk-eyebrow{margin-bottom:9px;font-size:14px}
